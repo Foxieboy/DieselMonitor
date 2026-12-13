@@ -9,6 +9,7 @@ sounds = {
   "huis": json.load(open("sounds_huis.json")),
   "klus": json.load(open("sounds_klus.json")),
   "mensen": json.load(open("sounds_mensen.json")),
+  "muziek": json.load(open("sounds_muziek.json")),
 }
 SOUNDS_JS = json.dumps(sounds, separators=(",",":"))
 SCENE_DIEREN = open("scene_dieren.svg").read()
@@ -200,7 +201,7 @@ HTML = r'''<title>Geluidenspel</title>
     <p class="stars" id="stars" aria-live="polite"></p>
   </section>
 
-  <p class="credit">Echte opnames · ESC-50 &amp; UrbanSound8K (CC BY-NC) · foto’s: AI-beelden (FLUX.1 via Hugging Face) · tekeningen: illustratie</p>
+  <p class="credit">Echte opnames · ESC-50 &amp; UrbanSound8K (CC BY-NC) · instrumenten: tonejs-instruments &amp; Berklee (CC BY 3.0) · foto’s: AI-beelden (FLUX.1 via Hugging Face) · tekeningen: illustratie</p>
 </main>
 
 <!-- scenes (hidden templates) -->
@@ -211,6 +212,7 @@ HTML = r'''<title>Geluidenspel</title>
 <template id="scene-mensen">__SCENE_MENSEN__</template>
 <template id="scene-klus">__SCENE_KLUS__</template>
 <template id="scene-voertuigen">__SCENE_VOERTUIGEN__</template>
+__SCENE_MUZIEK_TPL__
 
 <script>
 var SOUNDS = __SOUNDS__;
@@ -274,9 +276,18 @@ var IMGS = __IMGS__;
         {emoji:"🚒",name:"Brandweer",key:"brandweer"},{emoji:"🚜",name:"Traktor",key:"traktor"},
         {emoji:"🚤",name:"Boot",key:"boot"},{emoji:"✈️",name:"Vliegtuig",key:"vliegtuig"},
         {emoji:"🚁",name:"Helikopter",key:"helikopter"}
+      ]},
+    muziek: { title:"Muziek", emoji:"🎵", sceneTab:"🎪 Podium", sceneName:"podium",
+      items:[
+        {emoji:"🎹",name:"Piano",key:"piano"},{emoji:"🎸",name:"Gitaar",key:"gitaar"},
+        {emoji:"🎻",name:"Viool",key:"viool"},{emoji:"🎺",name:"Trompet",key:"trompet"},
+        {emoji:"🪈",name:"Fluit",key:"fluit"},{emoji:"🎷",name:"Saxofoon",key:"saxofoon"},
+        {emoji:"🎼",svg:'<svg viewBox="0 0 100 100"><path d="M22 60 L30 92 M78 60 L70 92 M30 92 L70 64" stroke="#7b5430" stroke-width="4" stroke-linecap="round"/><rect x="12" y="40" width="8" height="26" rx="2" fill="#e4553a"/><rect x="22" y="39" width="8" height="24" rx="2" fill="#f2994a"/><rect x="32" y="38" width="8" height="22" rx="2" fill="#f2c94c"/><rect x="42" y="37" width="8" height="20" rx="2" fill="#6fcf97"/><rect x="52" y="36" width="8" height="18" rx="2" fill="#56ccf2"/><rect x="62" y="35" width="8" height="16" rx="2" fill="#2f80ed"/><rect x="72" y="34" width="8" height="14" rx="2" fill="#9b51e0"/><rect x="82" y="33" width="8" height="12" rx="2" fill="#eb5f9b"/><path d="M30 20 L44 34" stroke="#b5834a" stroke-width="3"/><circle cx="29" cy="19" r="5" fill="#f2c94c"/></svg>',name:"Xylofoon",key:"xylofoon"},
+        {emoji:"🎼",svg:'<svg viewBox="0 0 100 100"><path d="M28 92 L28 14 Q30 8 38 10 Q60 18 72 34 Q80 46 78 92 Z" fill="none" stroke="#c99a2e" stroke-width="7" stroke-linejoin="round"/><line x1="34" y1="14" x2="34" y2="88" stroke="#f5e6b8" stroke-width="1.6"/><line x1="39" y1="17" x2="39" y2="88" stroke="#f5e6b8" stroke-width="1.6"/><line x1="44" y1="20" x2="44" y2="88" stroke="#f5e6b8" stroke-width="1.6"/><line x1="49" y1="24" x2="49" y2="88" stroke="#f5e6b8" stroke-width="1.6"/><line x1="54" y1="27" x2="54" y2="88" stroke="#f5e6b8" stroke-width="1.6"/><line x1="59" y1="31" x2="59" y2="88" stroke="#f5e6b8" stroke-width="1.6"/><line x1="64" y1="34" x2="64" y2="88" stroke="#f5e6b8" stroke-width="1.6"/><line x1="69" y1="37" x2="69" y2="88" stroke="#f5e6b8" stroke-width="1.6"/><line x1="74" y1="41" x2="74" y2="88" stroke="#f5e6b8" stroke-width="1.6"/><rect x="22" y="88" width="62" height="7" rx="3" fill="#8a5a1e"/></svg>',name:"Harp",key:"harp"},
+        {emoji:"📯",svg:'<svg viewBox="0 0 100 100"><ellipse cx="58" cy="16" rx="26" ry="9" fill="#f2c94c" stroke="#c99a2e" stroke-width="3"/><path d="M40 18 Q36 40 44 56 Q52 74 46 86 Q42 94 54 94 Q70 94 70 76 Q72 50 76 18 Z" fill="#e8b33a" stroke="#c99a2e" stroke-width="3"/><rect x="26" y="50" width="22" height="20" rx="5" fill="none" stroke="#c99a2e" stroke-width="5"/><circle cx="32" cy="46" r="3.5" fill="#c99a2e"/><circle cx="40" cy="46" r="3.5" fill="#c99a2e"/></svg>',name:"Tuba",key:"tuba"},{emoji:"🥁",name:"Trommel",key:"trommel"}
       ]}
   };
-  var THEME_ORDER=["dieren","erf","wild","voertuigen","huis","klus","mensen"];
+  var THEME_ORDER=["dieren","erf","wild","voertuigen","huis","klus","mensen","muziek"];
   var colors=["#FFE5EC","#E5F6FF","#FFF3D6","#E8FBE0","#F3E8FF","#FFEAD6","#E0F7F4","#FDE7F3","#EAF0FF","#FFF0E8"];
 
   /* ---- audio ---- */
@@ -359,7 +370,7 @@ var IMGS = __IMGS__;
   function renderStars(){var n=Math.min(stars,10);starsEl.textContent=stars>0?(Array(n+1).join("⭐")+(stars>10?" +"+(stars-10):"")):"";}
 
   /* ---- HOME grid ---- */
-  var themeColors={dieren:"#B7E38C",erf:"#FBE3A0",wild:"#F6D98A",voertuigen:"#A9DCF5",huis:"#F7C9D8",klus:"#E8D5B5",mensen:"#D6CCF2"};
+  var themeColors={dieren:"#B7E38C",erf:"#FBE3A0",wild:"#F6D98A",voertuigen:"#A9DCF5",huis:"#F7C9D8",klus:"#E8D5B5",mensen:"#D6CCF2",muziek:"#F9D3B4"};
   THEME_ORDER.forEach(function(tid){
     var t=THEMES[tid];
     var c=document.createElement("button"); c.className="theme-card"; c.type="button";
@@ -701,7 +712,7 @@ var IMGS = __IMGS__;
 
 # ---- foto's (realistische beelden) ----
 THEME_KEYS = {}
-for tid in ["dieren","erf","wild","huis","klus","mensen","voertuigen"]:
+for tid in ["dieren","erf","wild","huis","klus","mensen","voertuigen","muziek"]:
     m = re.search(r"\n    %s: \{ title:(.*?)\]\}" % tid, HTML, re.S)
     THEME_KEYS[tid] = re.findall(r'key:"(\w+)"', m.group(1))
 IMGS = {t: photos.theme_photos(t, ks) for t, ks in THEME_KEYS.items()}
@@ -721,6 +732,7 @@ out = (HTML
   .replace("__SCENE_MENSEN__", SCENE_SRC["mensen"])
   .replace("__SCENE_KLUS__", SCENE_SRC["klus"])
   .replace("__SCENE_VOERTUIGEN__", SCENE_SRC["voertuigen"])
+  .replace("__SCENE_MUZIEK_TPL__", '<template id="scene-muziek">%s</template>' % SCENE_SRC["muziek"] if "muziek" in SCENE_SRC else "")
   .replace("__IMGS__", json.dumps(IMGS, separators=(",",":")))
   .replace("__SOUNDS__", SOUNDS_JS))
 open("app.html","w").write(out)

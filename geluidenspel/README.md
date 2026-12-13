@@ -60,7 +60,7 @@ Foto's worden gegenereerd met beeldmodellen op Hugging Face (FLUX.1-schnell),
 op een effen groen/magenta/blauw scherm, en daarna uitgeknipt met
 `src/cutout.py` (chroma-key). Een thema schakelt pas over op foto's (tegels én
 een foto-tekening met bewegende dieren) als alle items een foto hebben.
-Klaar: **Boerderij**, **Het erf**, **Wilde dieren**, **Voertuigen** (met verkeer in twee richtingen), **In huis**, **Klussen & tuin**, **Mensen** (speelkamer met bank). Alle thema's hebben nu echte foto's.
+Klaar: **Boerderij**, **Het erf**, **Wilde dieren**, **Voertuigen** (met verkeer in twee richtingen), **In huis**, **Klussen & tuin**, **Mensen** (speelkamer met bank). Onderweg: **Muziek** (geluiden, tegels, quiz en memory klaar; 6 van de 10 foto's en het podium volgen).
 Prompts: `src/photo_prompts.json`; posities/bewegingen: `src/photos.py`.
 
 ## Geluiden — bron & licentie
@@ -80,6 +80,10 @@ Echte opnames komen uit meerdere vrij gelicentieerde bronnen:
   Daarnaast staan drie boormachines als eigen tegel, elk met hun eigen echte
   opname: **Accuboor** (optoeren), **Klopboor** (in de muur, Freesound 103199) en
   **Drilboor** (breekhamer, UrbanSound8K / Freesound 103074, **CC BY-NC 3.0**).
+- **Muziekinstrumenten** — per instrument een kort deuntje (`src/build_sounds_muziek.py`),
+  samengesteld uit echte noten-opnames van nbrosowsky/tonejs-instruments (**CC BY 3.0**;
+  oorspronkelijk VSCO2, Iowa, Karoryfer); de trommel uit slagen van een echte lage trommel
+  (OLPC Berklee Sound Library via Tonejs/audio, **CC BY 3.0**).
 - **Schuurmachine** (*Klussen & tuin*) — **gesynthetiseerd** (`src/schuur_synth.py`):
   brommende motor (~190 Hz, aan- en uitlopend), trillend schuurplateau en het
   schurende geruis van schuurpapier op hout; er was geen vrije echte opname

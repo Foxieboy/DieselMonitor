@@ -1,0 +1,52 @@
+{
+  "piano": {
+    "file": "tonejs-instruments noten (samengesteld deuntje)",
+    "bron": "nbrosowsky/tonejs-instruments (CC BY 3.0)",
+    "bytes": 21988
+  },
+  "gitaar": {
+    "file": "tonejs-instruments noten (samengesteld deuntje)",
+    "bron": "nbrosowsky/tonejs-instruments (CC BY 3.0)",
+    "bytes": 23555
+  },
+  "viool": {
+    "file": "tonejs-instruments noten (samengesteld deuntje)",
+    "bron": "nbrosowsky/tonejs-instruments (CC BY 3.0)",
+    "bytes": 21988
+  },
+  "trompet": {
+    "file": "tonejs-instruments noten (samengesteld deuntje)",
+    "bron": "nbrosowsky/tonejs-instruments (CC BY 3.0)",
+    "bytes": 15719
+  },
+  "fluit": {
+    "file": "tonejs-instruments noten (samengesteld deuntje)",
+    "bron": "nbrosowsky/tonejs-instruments (CC BY 3.0)",
+    "bytes": 18070
+  },
+  "saxofoon": {
+    "file": "tonejs-instruments noten (samengesteld deuntje)",
+    "bron": "nbrosowsky/tonejs-instruments (CC BY 3.0)",
+    "bytes": 19376
+  },
+  "xylofoon": {
+    "file": "tonejs-instruments noten (samengesteld deuntje)",
+    "bron": "nbrosowsky/tonejs-instruments (CC BY 3.0)",
+    "bytes": 21204
+  },
+  "harp": {
+    "file": "tonejs-instruments noten (samengesteld deuntje)",
+    "bron": "nbrosowsky/tonejs-instruments (CC BY 3.0)",
+    "bytes": 25384
+  },
+  "tuba": {
+    "file": "tonejs-instruments noten (samengesteld deuntje)",
+    "bron": "nbrosowsky/tonejs-instruments (CC BY 3.0)",
+    "bytes": 18070
+  },
+  "trommel": {
+    "file": "berklee/drum_low_1.mp3 (ritme)",
+    "bron": "OLPC Berklee Sound Library via Tonejs/audio (CC BY 3.0)",
+    "bytes": 19898
+  }
+}
