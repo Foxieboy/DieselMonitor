@@ -126,6 +126,20 @@ SCENES = {
         "voetstappen": dict(name="Voetstappen", x=640, y=742, m=0.17,  face=-1, anim=dict(anim="patrol", v=30, r=90, p=1)),
         "drinken":     dict(name="Drinken",     x=875, y=750, h=270, face=1, air=1, z=9000),
     }},
+    # podium (ingezoomd op het voorste deel): achterste verhoging tot y~524, opstap ~0,2 m,
+    # camera op ~1,3 m -> horizon y~344, k 0.77. Grote instrumenten achteraan, kleine vooraan.
+    "muziek": {"persp": (344, 0.77), "label": "Foto van een podium met muziekinstrumenten", "items": {
+        "harp":     dict(name="Harp",     x=805, y=522, m=1.8,  face=1),
+        "piano":    dict(name="Piano",    x=190, y=600, m=1.25, face=1),
+        "tuba":     dict(name="Tuba",     x=410, y=590, m=0.95, face=1),
+        "xylofoon": dict(name="Xylofoon", x=640, y=595, m=0.85, face=1),
+        "trommel":  dict(name="Trommel",  x=915, y=640, m=0.6,  face=1, anim=dict(anim="hop", a=4, p=2.6)),
+        "gitaar":   dict(name="Gitaar",   x=72,  y=712, m=1.05, face=1),
+        "viool":    dict(name="Viool",    x=300, y=715, m=0.65, face=1),
+        "saxofoon": dict(name="Saxofoon", x=525, y=718, m=0.7,  face=1),
+        "trompet":  dict(name="Trompet",  x=640, y=742, mw=0.48, face=1),
+        "fluit":    dict(name="Fluit",    x=850, y=745, mw=0.67, face=1),
+    }},
     "erf": {"persp": (357, 0.77), "label": "Foto van het erf met dieren", "items": {
         "kraai":   dict(name="Kraai",   x=250, y=190, h=125, face=1,  air=1, anim=dict(anim="fly", v=30, a=14, p=7)),
         "bij":     dict(name="Bij",     x=540, y=520, h=40,  face=1,  air=1, z=9999, anim=dict(anim="hover", r=45, p=7)),
