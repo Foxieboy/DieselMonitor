@@ -152,6 +152,28 @@ SCENES = {
         "trompet":  dict(name="Trompet",  x=626, y=738, mw=0.48, face=1),
         "fluit":    dict(name="Fluit",    x=845, y=742, mw=0.67, f=1.4, face=1),
     }},
+    # keuken: recht van voren; aanrecht ~430 eenheden per meter, tafel vooraan ~620 (twee vlakken,
+    # vandaar de "horizon" boven beeld). Plank telt als aanrecht (sy). Pan en ketel op de kookplaat.
+    "keuken": {"persp": (-11, 0.884), "label": "Foto van een keuken met toestellen", "decor": (
+        '<path d="M655 453 H952 L968 480 H645 Z" fill="#17181b"/><path d="M655 453 H952 L953 455 H654 Z" fill="#5c6068"/>'
+        '<g fill="none" stroke="#6b6f78" stroke-width="1.2" opacity="0.8"><ellipse cx="752" cy="467" rx="62" ry="9"/><ellipse cx="893" cy="467" rx="46" ry="8"/></g>'
+        '<ellipse cx="270" cy="708" rx="80" ry="7" fill="#1d2a12" opacity="0.28"/>'
+        '<ellipse cx="268" cy="638" rx="78" ry="9" fill="#c9c2b6"/><ellipse cx="268" cy="640" rx="70" ry="6.5" fill="#f3dfa6"/>'), "front": (
+        # beslagkom: voorkant over de kloppers van de mixer
+        '<defs><linearGradient id="kom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d5cfc4"/>'
+        '<stop offset=".3" stop-color="#fbf8f2"/><stop offset=".7" stop-color="#efeae0"/><stop offset="1" stop-color="#b9b2a5"/></linearGradient></defs>'
+        '<g pointer-events="none"><path d="M190 638 A78 9 0 0 0 346 638 C344 676 322 698 304 706 Q268 713 232 706 C214 698 192 676 190 638 Z" fill="url(#kom)"/>'
+        '<path d="M190 638 A78 9 0 0 0 346 638" fill="none" stroke="#fffdf8" stroke-width="3"/></g>'), "items": {
+        "popcorn":      dict(name="Popcorn",      x=290, y=197, m=0.40, sy=475, face=1, anim=dict(anim="wiggle", p=4, a=1)),
+        "glas":         dict(name="Glas breekt",  x=700, y=197, m=0.14, sy=475, f=1.7, face=1),
+        "koffie":       dict(name="Koffie",       x=90,  y=474, m=0.36, face=1),
+        "microgolf":    dict(name="Microgolf",    x=285, y=474, mw=0.50, face=1),
+        "blender":      dict(name="Blender",      x=490, y=475, m=0.42, face=1, anim=dict(anim="wiggle", p=3.4, a=1.5)),
+        "pan":          dict(name="Pan",          x=768, y=476, mw=0.45, face=1, air=1),
+        "fluitketel":   dict(name="Fluitketel",   x=905, y=472, m=0.25, face=1, air=1, anim=dict(anim="wiggle", p=3, a=2)),
+        "mixer":        dict(name="Mixer",        x=300, y=682, m=0.30, face=1, air=1, anim=dict(anim="wiggle", p=3.8, a=2)),
+        "broodrooster": dict(name="Broodrooster", x=640, y=702, mw=0.32, face=1, anim=dict(anim="hop", a=3, p=4)),
+    }},
     "erf": {"persp": (357, 0.77), "label": "Foto van het erf met dieren", "items": {
         "kraai":   dict(name="Kraai",   x=250, y=190, h=125, face=1,  air=1, anim=dict(anim="fly", v=30, a=14, p=7)),
         "bij":     dict(name="Bij",     x=540, y=470, h=40,  face=1,  air=1, z=9999, anim=dict(anim="hover", r=45, p=7)),

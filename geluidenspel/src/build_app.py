@@ -195,7 +195,7 @@ HTML = r'''<title>Geluidenspel</title>
     <h1>🔊 Geluidenspel</h1>
     <p class="subtitle">Kies een thema</p>
     <div class="theme-grid" id="themeGrid"></div>
-    <p class="credit">Echte opnames · ESC-50 &amp; UrbanSound8K (CC BY-NC), Pixabay · instrumenten: tonejs-instruments &amp; Berklee (CC BY 3.0) · foto’s: AI-beelden (FLUX.1 via Hugging Face) · tekeningen: illustratie</p>
+    <p class="credit">Echte opnames · ESC-50 &amp; UrbanSound8K (CC BY-NC), Pixabay · instrumenten: tonejs-instruments &amp; Berklee (CC BY 3.0) · foto’s: AI-beelden (FLUX.1 via Hugging Face, Nano Banana) · tekeningen: illustratie</p>
   </section>
 
   <!-- THEME -->
