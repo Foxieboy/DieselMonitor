@@ -15,8 +15,10 @@ Live (via GitHub Pages): `…/DieselMonitor/geluidenspel/`
   gorilla, papegaai, adelaar
 - 🚗 **Voertuigen** (9) — auto, motor, fiets, trein, brandweer, traktor, boot, vliegtuig, helikopter
 - 🏠 **In huis** (9) — kloppen, wekker, klok, stofzuiger, wasmachine, tandenborstel, wc, water, blikje
-- 🔧 **Klussen & tuin** (6) — hamer, handzaag, boor, kettingzaag, schaar, grasmaaier
+- 🔧 **Klussen & tuin** (10) — hamer, handzaag, boor, accuboor, klopboor, drilboor, schuurmachine,
+  kettingzaag, schaar, grasmaaier
 - 👶 **Mensen** (8) — lachen, niezen, hoesten, klappen, baby, voetstappen, snurken, drinken
+- 🎵 **Muziek** (10) — piano, gitaar, viool, trompet, fluit, saxofoon, xylofoon, harp, tuba, trommel
 - ➕ ruimte voor meer thema's (zie *Nieuw thema toevoegen*)
 
 ## Speelvormen (per thema)
@@ -42,6 +44,14 @@ willekeurige selectie plaatjes op tafel. Elk spel wordt opnieuw geschud (en
 herschud als het te veel op de vorige legging lijkt), de kaarten vallen in
 willekeurige volgorde op tafel en liggen telkens een tikje anders scheef. De
 kaarten schalen mee zodat het hele spel zonder scrollen in beeld past.
+
+**Gemaakt voor de iPad.** Staand en liggend past elke weergave zonder scrollen in beeld:
+`fitTiles()` kiest het aantal kolommen met de grootste plaatjes, `fitScene()` schaalt de
+tekening. Er klinkt altijd maar een geluid tegelijk (een nieuwe tik stopt het vorige, de naam
+volgt na het geluid) en een hele hand op het scherm telt als een tik.
+
+**Even luid.** `src/loudness.py` brengt bij het bouwen alle geluiden op -16 LUFS (met
+begrenzer); het resultaat wordt bewaard in `src/sounds_norm.json`.
 
 **Bewegende tekeningen.** In de tekening-weergave leeft alles: vogels en het
 vliegtuig vliegen traag van links naar rechts door de lucht, het verkeer rijdt

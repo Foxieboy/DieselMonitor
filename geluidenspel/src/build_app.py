@@ -1,5 +1,5 @@
 import json, os, re
-import photos
+import photos, loudness
 
 sounds = {
   "dieren": json.load(open("sounds_dieren.json")),
@@ -11,6 +11,7 @@ sounds = {
   "mensen": json.load(open("sounds_mensen.json")),
   "muziek": json.load(open("sounds_muziek.json")),
 }
+sounds = loudness.normalize_all(sounds)
 SOUNDS_JS = json.dumps(sounds, separators=(",",":"))
 SCENE_DIEREN = open("scene_dieren.svg").read()
 SCENE_ERF    = open("scene_erf.svg").read()
@@ -51,8 +52,6 @@ HTML = r'''<title>Geluidenspel</title>
   .theme-card:active{transform:translateY(5px);box-shadow:0 5px 0 rgba(61,44,78,.16);}
   .theme-card .tEmoji{font-size:clamp(3.4rem,16vw,5rem);line-height:1;filter:drop-shadow(0 4px 3px rgba(61,44,78,.18));}
   .theme-card .tName{font-weight:800;font-size:clamp(1.1rem,4.6vw,1.5rem);}
-  .theme-card.soon{cursor:default;opacity:.6;}
-  .theme-card.soon:active{transform:none;}
 
   /* ---- topbar in theme ---- */
   .topbar{display:flex;align-items:center;gap:10px;justify-content:center;margin:0 0 8px;}
@@ -104,7 +103,7 @@ HTML = r'''<title>Geluidenspel</title>
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
   .stars{min-height:1.9rem;text-align:center;font-size:1.5rem;margin:12px 0 0;letter-spacing:2px;}
 
-  #sceneWrap{width:100%;}
+  #sceneWrap{width:100%;margin:0 auto;}
   #sceneWrap svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 10px 26px rgba(61,44,78,.22);}
   .animal-node{cursor:pointer;transform-box:fill-box;transform-origin:center;}
   .animal-node .hit{fill:transparent;}
@@ -119,6 +118,29 @@ HTML = r'''<title>Geluidenspel</title>
   .rotor{transform-box:fill-box;transform-origin:center;animation:rotor .18s linear infinite;}
   @keyframes rotor{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.12)}}
   .a-glow{filter:drop-shadow(0 0 10px #FFD23F) drop-shadow(0 0 18px #FFD23F);}
+
+  /* ---- iPad: alles in een scherm ---- */
+  .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 18px;}
+  .fitted .emoji{font-size:var(--em);}
+  .fitted .animal{justify-content:center;}
+  @media (min-width:700px){
+    .choices .animal{max-width:300px;}
+    .choices .emoji{font-size:8rem;}
+  }
+  @media (orientation:landscape){
+    .wrap{max-width:1240px;}
+    .theme-grid{grid-template-columns:repeat(4,1fr);max-width:1060px;margin-top:8px;}
+    .bar .topbar,.bar .tabs,.bar .tabs.small{margin:0 0 10px;}
+    .bar .tab,.bar .tabs.small .tab{font-size:1rem;padding:8px 13px;}
+    .subtitle{margin:0 0 10px;}
+    .v-scene .subtitle{display:none;}
+    .v-scene .replay.show{position:fixed;z-index:4;left:calc(env(safe-area-inset-left,0px) + 18px);top:50%;margin-top:-50px;width:100px;height:100px;}
+    .v-scene .stars{margin-top:4px;}
+  }
+  @media (orientation:landscape) and (min-width:900px){
+    .theme-card{min-height:33vh;justify-content:center;gap:10px;}
+    .theme-card .tEmoji{font-size:7.5rem;}
+  }
 
   /* ---- memory ---- */
   #memory{display:grid;gap:clamp(8px,2vw,14px);max-width:900px;margin:0 auto;}
@@ -171,10 +193,12 @@ HTML = r'''<title>Geluidenspel</title>
     <h1>🔊 Geluidenspel</h1>
     <p class="subtitle">Kies een thema</p>
     <div class="theme-grid" id="themeGrid"></div>
+    <p class="credit">Echte opnames · ESC-50 &amp; UrbanSound8K (CC BY-NC) · instrumenten: tonejs-instruments &amp; Berklee (CC BY 3.0) · foto’s: AI-beelden (FLUX.1 via Hugging Face) · tekeningen: illustratie</p>
   </section>
 
   <!-- THEME -->
   <section id="themeView" hidden>
+    <div class="bar">
     <div class="topbar">
       <button id="homeBtn" class="homebtn" type="button">🏠 Terug</button>
       <h1 id="themeTitle" style="margin:0;font-size:clamp(1.2rem,4.6vw,1.7rem)">Thema</h1>
@@ -187,6 +211,7 @@ HTML = r'''<title>Geluidenspel</title>
       <button id="tabTiles" class="tab active" type="button">🔲 Tegels</button>
       <button id="tabScene" class="tab" type="button">🌳 Tekening</button>
       <button id="tabMemory" class="tab" type="button">🃏 Memory</button>
+    </div>
     </div>
     <p class="subtitle" id="subtitle">Tik op een plaatje!</p>
     <button id="replay" class="replay" type="button" aria-label="Nog eens luisteren">🔊</button>
@@ -201,7 +226,6 @@ HTML = r'''<title>Geluidenspel</title>
     <p class="stars" id="stars" aria-live="polite"></p>
   </section>
 
-  <p class="credit">Echte opnames · ESC-50 &amp; UrbanSound8K (CC BY-NC) · instrumenten: tonejs-instruments &amp; Berklee (CC BY 3.0) · foto’s: AI-beelden (FLUX.1 via Hugging Face) · tekeningen: illustratie</p>
 </main>
 
 <!-- scenes (hidden templates) -->
@@ -308,12 +332,27 @@ var IMGS = __IMGS__;
     }catch(e){ actx=null; }
   }
   function resume(){ if(actx&&actx.state==="suspended") actx.resume(); }
+  /* Een geluid tegelijk: een nieuw geluid laat het vorige kort uitfaden (en laat de naam
+     die daarna zou komen vallen). De naam volgt via cb, na het geluid. */
+  var playing=null,talking=false;
+  function stopSound(){
+    if(talking){talking=false;try{window.speechSynthesis.cancel();}catch(e){}}
+    if(!playing)return;
+    var q=playing;playing=null;q.s.onended=null;
+    try{var t=actx.currentTime;q.g.gain.setValueAtTime(1,t);q.g.gain.linearRampToValueAtTime(0,t+0.04);q.s.stop(t+0.05);}catch(e){}
+  }
   function playSample(key,cb){
+    stopSound();
     var b=buffers[theme+"|"+key];
     if(!actx||!b){ if(cb)cb(); return false; }
-    var s=actx.createBufferSource(); s.buffer=b; s.connect(master); s.start(0);
-    if(cb) s.onended=cb; return true;
+    var s=actx.createBufferSource(),g=actx.createGain(),me={s:s,g:g};
+    s.buffer=b; s.connect(g); g.connect(master); s.start(0); playing=me;
+    s.onended=function(){ if(playing===me)playing=null; if(cb)cb(); };
+    return true;
   }
+  /* Hele hand op het scherm = een tik: vingers die vlak na elkaar landen tellen niet mee. */
+  var lastTap=-1e9;
+  function slap(){var n=performance.now();if(n-lastTap<180)return true;lastTap=n;return false;}
   function sparkle(){ if(!actx) return;
     var t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
     o.type="sine";o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(1700,t+0.12);
@@ -326,7 +365,7 @@ var IMGS = __IMGS__;
   function pickVoice(){if(!("speechSynthesis" in window))return;var vs=window.speechSynthesis.getVoices();nlVoice=vs.filter(function(v){return /^nl/i.test(v.lang);})[0]||null;}
   if("speechSynthesis" in window){pickVoice();window.speechSynthesis.onvoiceschanged=pickVoice;}
   function unlockSpeech(){if(spUnlocked||!("speechSynthesis" in window))return;try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;u.lang="nl-NL";window.speechSynthesis.speak(u);spUnlocked=true;}catch(e){}}
-  function speak(t){if(!("speechSynthesis" in window))return;try{var s=window.speechSynthesis;s.resume();if(s.speaking||s.pending)s.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="nl-NL";if(nlVoice)u.voice=nlVoice;u.rate=0.95;u.pitch=1.1;s.speak(u);}catch(e){}}
+  function speak(t){if(!("speechSynthesis" in window))return;try{var s=window.speechSynthesis;s.resume();if(s.speaking||s.pending)s.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="nl-NL";if(nlVoice)u.voice=nlVoice;u.rate=0.95;u.pitch=1.1;talking=true;u.onend=function(){talking=false;};s.speak(u);}catch(e){}}
 
   /* ---- confetti ---- */
   var canvas=document.getElementById("fx"),ctx=canvas.getContext("2d"),parts=[];
@@ -379,8 +418,6 @@ var IMGS = __IMGS__;
     c.addEventListener("pointerdown",function(){ openTheme(tid); });
     themeGrid.appendChild(c);
   });
-  (function(){ var c=document.createElement("div"); c.className="theme-card soon"; c.style.background="#EDE7F2";
-    c.innerHTML='<span class="tEmoji">➕</span><span class="tName">Meer volgt…</span>'; themeGrid.appendChild(c); })();
 
   /* ---- free tiles (per theme) ---- */
   function tileArt(a){var im=IMGS[theme]&&IMGS[theme][a.key];return im?'<img src="'+im+'" alt="">':(a.svg||a.emoji);}
@@ -391,9 +428,9 @@ var IMGS = __IMGS__;
       btn.className="animal";btn.type="button";btn.style.background=colors[i%colors.length];btn.setAttribute("aria-label",a.name);
       btn.innerHTML='<span class="emoji" aria-hidden="true">'+tileArt(a)+'</span><span class="name">'+a.name+'</span>';
       btn.addEventListener("pointerdown",function(){
-        initAudio();resume();unlockSpeech();
+        initAudio();resume();unlockSpeech();if(slap())return;
         var em=btn.querySelector(".emoji");em.classList.remove("pop");void em.offsetWidth;em.classList.add("pop");
-        playSample(a.key);speak(a.name);
+        playSample(a.key,function(){speak(a.name);});
         var r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26);flashText(a.name,r.left+r.width/2,r.top);
       });
       tilesFree.appendChild(btn);
@@ -408,18 +445,18 @@ var IMGS = __IMGS__;
   sceneWrap.addEventListener("pointerdown",function(e){
     var node=e.target.closest(".animal-node"); if(!node) return;
     var key=node.getAttribute("data-key"); initAudio();resume();unlockSpeech();
+    if(slap())return;
     animHold(node,2600);
     if(mode==="free"){
       node.classList.remove("a-bounce");void node.getBBox();node.classList.add("a-bounce");
-      playSample(key);speak(byKey[key].name);
+      playSample(key,function(){speak(byKey[key].name);});
       var c=centerOf(node);burst(c.x,c.y,24);flashText(byKey[key].name,c.x,c.top);
     }else{
       if(locked)return;
       if(key===current.key){
         locked=true;node.classList.add("a-bounce","a-glow");bigBurst();
         flashText("Goed zo! 🎉",innerWidth/2,innerHeight*0.30,"#fff");stars++;renderStars();
-        playSample(key,function(){speak(byKey[key].name);});
-        qTimer=setTimeout(function(){if(mode==="quiz"&&view==="scene"){clearSceneFx();newQuestion();}},1900);
+        praise(byKey[key],function(){clearSceneFx();newQuestion();});
       }else{ node.classList.remove("a-shake");void node.getBBox();node.classList.add("a-shake");playQuestion(); }
     }
   });
@@ -501,6 +538,11 @@ var IMGS = __IMGS__;
   }
 
   /* ---- quiz ---- */
+  /* juist: geluid, dan de naam, dan pas de volgende vraag (6 s als vangnet) */
+  function praise(a,next){
+    clearTimeout(qTimer);qTimer=setTimeout(next,6000);
+    playSample(a.key,function(){speak(a.name);clearTimeout(qTimer);qTimer=setTimeout(next,1300);});
+  }
   function playQuestion(){if(!current)return;replayBtn.classList.add("playing");
     playSample(current.key,function(){replayBtn.classList.remove("playing");});
     setTimeout(function(){replayBtn.classList.remove("playing");},2200);}
@@ -517,13 +559,12 @@ var IMGS = __IMGS__;
     });
   }
   function chooseTile(a,btn){
-    initAudio();resume();unlockSpeech();if(locked)return;
+    initAudio();resume();unlockSpeech();if(locked||slap())return;
     if(a.key===current.key){
       locked=true;btn.classList.add("right");
       var em=btn.querySelector(".emoji");em.classList.remove("pop");void em.offsetWidth;em.classList.add("pop");
       bigBurst();flashText("Goed zo! 🎉",innerWidth/2,innerHeight*0.30,"#fff");stars++;renderStars();
-      playSample(current.key,function(){speak(current.name);});
-      qTimer=setTimeout(function(){if(mode==="quiz"&&view==="tiles")newQuestion();},1900);
+      praise(current,newQuestion);
     }else{ btn.classList.remove("shake");void btn.offsetWidth;btn.classList.add("shake");playQuestion(); }
   }
   function sceneKeySet(){
@@ -539,9 +580,9 @@ var IMGS = __IMGS__;
     }
     current=pool[(Math.random()*pool.length)|0];
     if(view==="tiles")renderChoiceTiles();
-    clearTimeout(qTimer);setTimeout(playQuestion,430);
+    clearTimeout(qTimer);qTimer=setTimeout(playQuestion,430);
   }
-  replayBtn.addEventListener("pointerdown",function(){initAudio();resume();unlockSpeech();playQuestion();});
+  replayBtn.addEventListener("pointerdown",function(){initAudio();resume();unlockSpeech();if(!locked)playQuestion();});
 
   /* ---- memory ----
      Elk plaatje twee keer, omgekeerd. Per beurt twee kaarten; een paar blijft open liggen
@@ -565,7 +606,7 @@ var IMGS = __IMGS__;
       memSizeEl.appendChild(b);
     });
   }
-  function wrongSound(){ if(!actx) return;
+  function wrongSound(){ if(!actx) return; stopSound();
     /* zacht "oei-oei": twee dalende tonen, niet eng */
     var t=actx.currentTime;
     [[520,390,0],[390,290,0.2]].forEach(function(f){
@@ -616,12 +657,13 @@ var IMGS = __IMGS__;
   function flipCard(c){
     initAudio();resume();unlockSpeech();
     if(c.classList.contains("done")){
+      if(slap())return;
       /* gevonden paar: tikken laat het geluid opnieuw horen */
       var im=c.querySelector(".f>*");im.style.animation="none";void im.offsetWidth;im.style.animation="";
       playSample(c._a.key);var r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14);flashText(c._a.name,r.left+r.width/2,r.top);
       return;
     }
-    if(mem.busy||c.classList.contains("open"))return;
+    if(mem.busy||c.classList.contains("open")||slap())return;
     c.classList.add("open");c.setAttribute("aria-label",c._a.name);mem.open.push(c);
     if(mem.open.length<2)return;
     var a=mem.open[0],b=mem.open[1],g=mem.gen;mem.open=[];mem.busy=true;
@@ -653,7 +695,30 @@ var IMGS = __IMGS__;
   var tabPlay=document.getElementById("tabPlay"),tabQuiz=document.getElementById("tabQuiz");
   var tabTiles=document.getElementById("tabTiles"),tabMemory=document.getElementById("tabMemory");
   var modeTabs=document.getElementById("modeTabs");
+  /* tekening zo groot als past tussen de knoppen en de onderrand */
+  function fitScene(){
+    var svg=sceneWrap.querySelector("svg");if(!svg||sceneWrap.hidden)return;
+    var vb=svg.viewBox.baseVal,full=sceneWrap.parentNode.clientWidth;
+    var avail=innerHeight-(sceneWrap.getBoundingClientRect().top+scrollY)-20-(starsEl.hidden?0:starsEl.offsetHeight+4);
+    sceneWrap.style.width=Math.round(Math.min(full,Math.max(200,avail)*vb.width/vb.height))+"px";
+  }
+  /* tegels: het aantal kolommen kiezen waarbij de plaatjes het grootst zijn en alles past */
+  function fitTiles(){
+    if(tilesFree.hidden)return;
+    var n=items.length,W=tilesFree.clientWidth,gap=14,best=0,cols=0;
+    var avail=innerHeight-(tilesFree.getBoundingClientRect().top+scrollY)-26;
+    for(var c=2;c<=6;c++){var r=Math.ceil(n/c);
+      var em=Math.min(((W-gap*(c-1))/c-16)/1.75,((avail-gap*(r-1))/r-68)/1.35,150);
+      if(em>best+1){best=em;cols=c;}}
+    var ok=innerWidth>=700&&best>=48;   /* klein scherm: gewone indeling, met scrollen */
+    tilesFree.classList.toggle("fitted",ok);
+    tilesFree.style.gridTemplateColumns=ok?"repeat("+cols+",1fr)":"";
+    tilesFree.style.setProperty("--em",Math.floor(best)+"px");
+  }
+  addEventListener("resize",function(){if(!themeSec.hidden){fitScene();fitTiles();}});
+
   function render(){
+    stopSound();themeSec.classList.toggle("v-scene",view==="scene");
     clearTimeout(qTimer);locked=false;clearSceneFx();
     tabPlay.classList.toggle("active",mode==="free");
     tabQuiz.classList.toggle("active",mode==="quiz");
@@ -673,8 +738,9 @@ var IMGS = __IMGS__;
     if(mode==="free"){try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}}
     var sn=THEMES[theme].sceneName||"tekening";
     subtitle.textContent = memo ? "Zoek twee dezelfde kaarten!" : mode==="free"
-      ? (view==="scene"?("Tik op de "+sn+"!"):"Tik op een plaatje!")
+      ? (view==="scene"?("Tik op "+(/^(erf|huis|podium)$/.test(sn)?"het ":"de ")+sn+"!"):"Tik op een plaatje!")
       : (view==="scene"?"Zoek wat je hoort!":"Wat hoor je?");
+    fitScene();fitTiles();
     if(mode==="quiz"&&!memo)newQuestion();
     if(memo)newMemory();   /* pas na het verbergen van de andere weergaven: memLayout meet de vrije hoogte */
   }
@@ -696,7 +762,7 @@ var IMGS = __IMGS__;
     render();
   }
   function goHome(){
-    mem.gen++;
+    mem.gen++;stopSound();
     clearTimeout(qTimer);try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}
     animStop();themeSec.hidden=true;homeSec.hidden=false;
   }

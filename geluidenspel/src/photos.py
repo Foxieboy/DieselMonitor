@@ -53,13 +53,13 @@ SCENES = {
         '<rect x="385" y="328" width="385" height="16" rx="3" fill="url(#plank)"/>'), "items": {
         "kloppen":       dict(name="Deur",          x=120, y=580, h=400, face=1, air=1),
         "klok":          dict(name="Klok",          x=300, y=580, m=2.0, face=1),
-        "wekker":        dict(name="Wekker",        x=440, y=330, m=0.17, sy=580, f=1.6,  face=1, air=1, anim=dict(anim="wiggle", p=5)),
-        "blikje":        dict(name="Blikje",        x=515, y=330, m=0.12, sy=580, f=1.6,  face=1, air=1),
-        "tandenborstel": dict(name="Tandenborstel", x=610, y=330, mw=0.19, sy=580, f=1.6,  face=1, air=1),
+        "wekker":        dict(name="Wekker",        x=440, y=330, m=0.17, sy=580, f=2.4,  face=1, air=1, anim=dict(anim="wiggle", p=5)),
+        "blikje":        dict(name="Blikje",        x=518, y=330, m=0.12, sy=580, f=3.2,  face=1, air=1),
+        "tandenborstel": dict(name="Tandenborstel", x=612, y=330, mw=0.19, sy=580, f=3.4,  face=1, air=1),
         "water":         dict(name="Water",         x=718, y=330, m=0.32, sy=580, f=1.6, face=1, air=1),
         "wasmachine":    dict(name="Wasmachine",    x=520, y=592, m=0.85, face=1, anim=dict(anim="wiggle", p=4, a=2)),
         "wc":            dict(name="Wc",            x=700, y=594, m=0.78, face=1),
-        "stofzuiger":    dict(name="Stofzuiger",    x=860, y=665, m=0.55, face=1, anim=dict(anim="patrol", v=18, r=40, p=2)),
+        "stofzuiger":    dict(name="Stofzuiger",    x=848, y=665, m=0.55, face=1, anim=dict(anim="patrol", v=18, r=14, p=2)),
     }},
     # tuin: schuurtje recht van voren, grond bij de schuur op y~547; gereedschap ligt
     # (iets vergroot) op een werkbank op het gras, grasmaaier rijdt heen en weer.
@@ -71,13 +71,13 @@ SCENES = {
         '<rect x="600" y="600" width="12" height="96" fill="#6a4628"/><rect x="940" y="600" width="12" height="96" fill="#6a4628"/>'
         '<rect x="575" y="655" width="400" height="10" fill="#8a5f35"/>'
         '<rect x="556" y="572" width="438" height="20" rx="3" fill="url(#bank)"/>'), "items": {
-        "hamer":      dict(name="Hamer",      x=598, y=582, mw=0.33, sy=690,  face=1,  air=1),
-        "schuurmachine": dict(name="Schuurmachine", x=668, y=583, mw=0.25, sy=690, face=1, air=1, anim=dict(anim="wiggle", p=3, a=2)),
-        "handzaag":   dict(name="Handzaag",   x=760, y=582, mw=0.55, sy=690,  face=1,  air=1),
-        "accuboor":   dict(name="Accuboor",   x=858, y=584, m=0.26, sy=690,  face=1,  air=1, anim=dict(anim="wiggle", p=6)),
-        "boor":       dict(name="Boor",       x=937, y=584, m=0.24, sy=690,  face=1,  air=1, anim=dict(anim="wiggle", p=5)),
+        "hamer":      dict(name="Hamer",      x=645, y=742, mw=0.33, f=1.6, face=1),
+        "schuurmachine": dict(name="Schuurmachine", x=610, y=583, mw=0.25, sy=690, f=1.5, face=1, air=1, anim=dict(anim="wiggle", p=3, a=2)),
+        "handzaag":   dict(name="Handzaag",   x=722, y=582, mw=0.55, sy=690,  face=1,  air=1),
+        "accuboor":   dict(name="Accuboor",   x=834, y=584, m=0.26, sy=690, f=1.3,  face=1,  air=1, anim=dict(anim="wiggle", p=6)),
+        "boor":       dict(name="Boor",       x=935, y=584, m=0.24, sy=690, f=1.3,  face=1,  air=1, anim=dict(anim="wiggle", p=5)),
         # op het gras: klopboor ligt voor de werkbank, de drilboor (breekhamer) staat rechtop
-        "klopboor":   dict(name="Klopboor",   x=700, y=745, mw=0.33, face=1,  anim=dict(anim="wiggle", p=4.5, a=3)),
+        "klopboor":   dict(name="Klopboor",   x=768, y=745, mw=0.33, face=1,  anim=dict(anim="wiggle", p=4.5, a=3)),
         "drilboor":   dict(name="Drilboor",   x=470, y=620, m=0.75, face=1,  anim=dict(anim="hop", a=3, p=2.2)),
         "schaar":     dict(name="Schaar",     x=900, y=740, mw=0.6,  face=1),
         "kettingzaag":dict(name="Kettingzaag",x=480, y=732, mw=0.8,  face=1,  anim=dict(anim="wiggle", p=4)),
@@ -137,12 +137,12 @@ SCENES = {
         "gitaar":   dict(name="Gitaar",   x=72,  y=712, m=1.05, face=1),
         "viool":    dict(name="Viool",    x=300, y=715, m=0.65, face=1),
         "saxofoon": dict(name="Saxofoon", x=525, y=718, m=0.7,  face=1),
-        "trompet":  dict(name="Trompet",  x=640, y=742, mw=0.48, face=1),
-        "fluit":    dict(name="Fluit",    x=850, y=745, mw=0.67, face=1),
+        "trompet":  dict(name="Trompet",  x=626, y=738, mw=0.48, face=1),
+        "fluit":    dict(name="Fluit",    x=845, y=742, mw=0.67, f=1.4, face=1),
     }},
     "erf": {"persp": (357, 0.77), "label": "Foto van het erf met dieren", "items": {
         "kraai":   dict(name="Kraai",   x=250, y=190, h=125, face=1,  air=1, anim=dict(anim="fly", v=30, a=14, p=7)),
-        "bij":     dict(name="Bij",     x=540, y=520, h=40,  face=1,  air=1, z=9999, anim=dict(anim="hover", r=45, p=7)),
+        "bij":     dict(name="Bij",     x=540, y=470, h=40,  face=1,  air=1, z=9999, anim=dict(anim="hover", r=45, p=7)),
         "gans":    dict(name="Gans",    x=110, y=560, m=0.85, face=-1, anim=dict(anim="patrol", v=12, r=35, p=3, peck=1)),
         "kalkoen": dict(name="Kalkoen", x=860, y=575, m=1.0, face=-1, anim=dict(anim="patrol", v=9, r=30, p=4, peck=1)),
         "kip":     dict(name="Kip",     x=420, y=598, m=0.45, face=-1, anim=dict(anim="patrol", v=14, r=45, p=2.5, peck=1)),
