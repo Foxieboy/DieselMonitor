@@ -1,0 +1,34 @@
+{
+  "graafmachine": {
+    "file": "samengesteld in build_sounds_werf.py",
+    "bron": "motor: ESC-50 (CC BY-NC) + synthese"
+  },
+  "kiepwagen": {
+    "file": "samengesteld in build_sounds_werf.py",
+    "bron": "motor: ESC-50 (CC BY-NC) + synthese"
+  },
+  "betonmolen": {
+    "file": "samengesteld in build_sounds_werf.py",
+    "bron": "motor: ESC-50 (CC BY-NC) + synthese"
+  },
+  "wals": {
+    "file": "samengesteld in build_sounds_werf.py",
+    "bron": "motor: ESC-50 (CC BY-NC) + synthese"
+  },
+  "hijskraan": {
+    "file": "samengesteld in build_sounds_werf.py",
+    "bron": "synthese"
+  },
+  "slijpmachine": {
+    "file": "samengesteld in build_sounds_werf.py",
+    "bron": "synthese"
+  },
+  "drilboor": {
+    "file": "103074-7-0-0.wav",
+    "bron": "UrbanSound8K / Freesound 103074 (CC BY-NC)",
+    "bytes": 23816
+  },
+  "cirkelzaag": {
+    "file": "(gesynthetiseerd)"
+  }
+}

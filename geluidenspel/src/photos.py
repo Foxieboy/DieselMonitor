@@ -126,6 +126,18 @@ SCENES = {
         "voetstappen": dict(name="Voetstappen", x=640, y=742, m=0.17,  face=-1, anim=dict(anim="patrol", v=30, r=90, p=1)),
         "drinken":     dict(name="Drinken",     x=875, y=750, h=270, face=1, air=1, z=9000),
     }},
+    # bouwwerf: horizon y~464, camera ~1,6 m. Vrachtwagens rijden achterlangs, machines ervoor,
+    # handgereedschap (vergroot) vooraan op het zand; de torenkraan staat ver weg bij het gebouw.
+    "werf": {"persp": (464, 0.625), "label": "Foto van een bouwwerf met machines", "items": {
+        "hijskraan":    dict(name="Hijskraan",    x=262, y=488, h=420, face=1, air=1, hit=[(0, .05, 1, .33), (.42, .33, .56, .58), (.66, .3, .85, 1)], anim=dict(anim="sway", a=0.35, p=6)),
+        "kiepwagen":    dict(name="Kiepwagen",    x=455, y=538, mw=7.0, face=1, anim=dict(anim="drive", v=20, lane="werf")),
+        "betonmolen":   dict(name="Betonmolen",   x=985, y=540, mw=8.0, face=1, anim=dict(anim="drive", v=20, lane="werf")),
+        "graafmachine": dict(name="Graafmachine", x=185, y=612, m=3.6, face=1, hit=[(0, .55, 1, 1), (.33, 0, .62, .55), (.62, 0, 1, .28), (.76, .28, 1, .55)], anim=dict(anim="wiggle", p=5, a=1)),
+        "wals":         dict(name="Wals",         x=790, y=618, mw=3.9, face=-1, hit=[(0, .42, 1, 1), (.36, 0, .7, .42)], anim=dict(anim="patrol", v=12, r=30, p=2)),
+        "drilboor":     dict(name="Drilboor",     x=490, y=700, m=1.05, face=1, anim=dict(anim="hop", a=4, p=1.8)),
+        "cirkelzaag":   dict(name="Cirkelzaag",   x=310, y=738, mw=0.42, f=2.2, face=1),
+        "slijpmachine": dict(name="Slijpmachine", x=680, y=738, mw=0.42, f=2.2, face=1),
+    }},
     # podium (ingezoomd op het voorste deel): achterste verhoging tot y~524, opstap ~0,2 m,
     # camera op ~1,3 m -> horizon y~344, k 0.77. Grote instrumenten achteraan, kleine vooraan.
     "muziek": {"persp": (344, 0.77), "label": "Foto van een podium met muziekinstrumenten", "items": {
@@ -201,13 +213,17 @@ def photo_scene(theme, spec, imgs):
         shadow = "" if it.get("air") else '<ellipse cx="0" cy="-2" rx="%.0f" ry="%.0f" fill="#1d2a12" opacity="0.28"/>' % (w * 0.42, max(4, h * 0.05))
         pad = max(14, 0.12 * h)
         padx = max(pad, (110 - w) / 2); pady = max(pad, (110 - h) / 2)   # kleine dieren: ruim tikvlak
+        # tikzone: ruime rechthoek, of (hit) rechthoeken in fracties van de foto die de vorm volgen
+        boxes = [(-w / 2 + a * w, -h + b * h, (c - a) * w, (d - b) * h) for a, b, c, d in it["hit"]] if "hit" in it \
+            else [(-w / 2 - padx, -h - pady, w + 2 * padx, h + 2 * pady)]
+        hits = "".join('<rect class="hit" x="%.0f" y="%.0f" width="%.0f" height="%.0f"/>' % b for b in boxes)
         out.append(
             '<g transform="translate(%.0f,%.0f) scale(1)" data-face="%d"%s>%s'
             '<g class="animal-node" data-key="%s" role="button" aria-label="%s" tabindex="0">'
-            '<rect class="hit" x="%.0f" y="%.0f" width="%.0f" height="%.0f"/>'
-            '<image data-img="%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g></g>' % (
+            '%s'
+            '<image%s data-img="%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g></g>' % (
                 it["x"], it["y"], face, attrs.replace(' data-face="%s"' % face, ""), shadow,
-                key, it["name"], -w / 2 - padx, -h - pady, w + 2 * padx, h + 2 * pady,
+                key, it["name"], hits, ' pointer-events="none"' if "hit" in it else "",
                 key, -w / 2, -h, w, h))
     if spec.get("front"):
         out.append(spec["front"])   # voorgrond (bv. voorkant van een bank) over de items

@@ -15,6 +15,7 @@ Live (via GitHub Pages): `…/DieselMonitor/geluidenspel/`
   gorilla, papegaai, adelaar
 - 🚗 **Voertuigen** (9) — auto, motor, fiets, trein, brandweer, traktor, boot, vliegtuig, helikopter
 - 🏠 **In huis** (9) — kloppen, wekker, klok, stofzuiger, wasmachine, tandenborstel, wc, water, blikje
+- 🏗️ **Bouwwerf** (8) — hijskraan, graafmachine, kiepwagen, betonmolen, wals, drilboor, cirkelzaag, slijpmachine
 - 🔧 **Klussen & tuin** (10) — hamer, handzaag, boor, accuboor, klopboor, drilboor, schuurmachine,
   kettingzaag, schaar, grasmaaier
 - 👶 **Mensen** (8) — lachen, niezen, hoesten, klappen, baby, voetstappen, snurken, drinken
@@ -94,6 +95,9 @@ Echte opnames komen uit meerdere vrij gelicentieerde bronnen:
   samengesteld uit echte noten-opnames van nbrosowsky/tonejs-instruments (**CC BY 3.0**;
   oorspronkelijk VSCO2, Iowa, Karoryfer); de trommel uit slagen van een echte lage trommel
   (OLPC Berklee Sound Library via Tonejs/audio, **CC BY 3.0**).
+- **Bouwwerf** — `src/build_sounds_werf.py`: echte dieselmotoren (ESC-50, **CC BY-NC 3.0**) met
+  gesynthetiseerde piep, hydrauliek, trommel en trilrol; hijskraan, slijpmachine en cirkelzaag zijn
+  volledig **gesynthetiseerd**; de drilboor is een echte opname (UrbanSound8K).
 - **Schuurmachine** (*Klussen & tuin*) — **gesynthetiseerd** (`src/schuur_synth.py`):
   brommende motor (~190 Hz, aan- en uitlopend), trillend schuurplateau en het
   schurende geruis van schuurpapier op hout; er was geen vrije echte opname

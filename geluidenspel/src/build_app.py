@@ -10,6 +10,7 @@ sounds = {
   "klus": json.load(open("sounds_klus.json")),
   "mensen": json.load(open("sounds_mensen.json")),
   "muziek": json.load(open("sounds_muziek.json")),
+  "werf": json.load(open("sounds_werf.json")),
 }
 sounds = loudness.normalize_all(sounds)
 SOUNDS_JS = json.dumps(sounds, separators=(",",":"))
@@ -129,7 +130,7 @@ HTML = r'''<title>Geluidenspel</title>
   }
   @media (orientation:landscape){
     .wrap{max-width:1240px;}
-    .theme-grid{grid-template-columns:repeat(4,1fr);max-width:1060px;margin-top:8px;}
+    .theme-grid{margin-top:8px;}
     .bar .topbar,.bar .tabs,.bar .tabs.small{margin:0 0 10px;}
     .bar .tab,.bar .tabs.small .tab{font-size:1rem;padding:8px 13px;}
     .subtitle{margin:0 0 10px;}
@@ -137,10 +138,9 @@ HTML = r'''<title>Geluidenspel</title>
     .v-scene .replay.show{position:fixed;z-index:4;left:calc(env(safe-area-inset-left,0px) + 18px);top:50%;margin-top:-50px;width:100px;height:100px;}
     .v-scene .stars{margin-top:4px;}
   }
-  @media (orientation:landscape) and (min-width:900px){
-    .theme-card{min-height:33vh;justify-content:center;gap:10px;}
-    .theme-card .tEmoji{font-size:7.5rem;}
-  }
+  .theme-grid.fitted{max-width:none;}
+  .fitted .theme-card{height:var(--h);padding:8px;justify-content:center;}
+  .fitted .theme-card .tEmoji{font-size:var(--em);}
 
   /* ---- memory ---- */
   #memory{display:grid;gap:clamp(8px,2vw,14px);max-width:900px;margin:0 auto;}
@@ -236,7 +236,7 @@ HTML = r'''<title>Geluidenspel</title>
 <template id="scene-mensen">__SCENE_MENSEN__</template>
 <template id="scene-klus">__SCENE_KLUS__</template>
 <template id="scene-voertuigen">__SCENE_VOERTUIGEN__</template>
-__SCENE_MUZIEK_TPL__
+__SCENE_EXTRA__
 
 <script>
 var SOUNDS = __SOUNDS__;
@@ -301,6 +301,13 @@ var IMGS = __IMGS__;
         {emoji:"🚤",name:"Boot",key:"boot"},{emoji:"✈️",name:"Vliegtuig",key:"vliegtuig"},
         {emoji:"🚁",name:"Helikopter",key:"helikopter"}
       ]},
+    werf: { title:"Bouwwerf", emoji:"🏗️", sceneTab:"🏗️ De werf", sceneName:"werf",
+      items:[
+        {emoji:"🏗️",name:"Hijskraan",key:"hijskraan"},{emoji:"🚜",name:"Graafmachine",key:"graafmachine"},
+        {emoji:"🚚",name:"Kiepwagen",key:"kiepwagen"},{emoji:"🚛",name:"Betonmolen",key:"betonmolen"},
+        {emoji:"🛞",name:"Wals",key:"wals"},{emoji:"⛏️",name:"Drilboor",key:"drilboor"},
+        {emoji:"🪚",name:"Cirkelzaag",key:"cirkelzaag"},{emoji:"⚙️",name:"Slijpmachine",key:"slijpmachine"}
+      ]},
     muziek: { title:"Muziek", emoji:"🎵", sceneTab:"🎪 Podium", sceneName:"podium",
       items:[
         {emoji:"🎹",name:"Piano",key:"piano"},{emoji:"🎸",name:"Gitaar",key:"gitaar"},
@@ -311,7 +318,7 @@ var IMGS = __IMGS__;
         {emoji:"📯",svg:'<svg viewBox="0 0 100 100"><ellipse cx="58" cy="16" rx="26" ry="9" fill="#f2c94c" stroke="#c99a2e" stroke-width="3"/><path d="M40 18 Q36 40 44 56 Q52 74 46 86 Q42 94 54 94 Q70 94 70 76 Q72 50 76 18 Z" fill="#e8b33a" stroke="#c99a2e" stroke-width="3"/><rect x="26" y="50" width="22" height="20" rx="5" fill="none" stroke="#c99a2e" stroke-width="5"/><circle cx="32" cy="46" r="3.5" fill="#c99a2e"/><circle cx="40" cy="46" r="3.5" fill="#c99a2e"/></svg>',name:"Tuba",key:"tuba"},{emoji:"🥁",name:"Trommel",key:"trommel"}
       ]}
   };
-  var THEME_ORDER=["dieren","erf","wild","voertuigen","huis","klus","mensen","muziek"];
+  var THEME_ORDER=["dieren","erf","wild","voertuigen","werf","klus","huis","mensen","muziek"];
   var colors=["#FFE5EC","#E5F6FF","#FFF3D6","#E8FBE0","#F3E8FF","#FFEAD6","#E0F7F4","#FDE7F3","#EAF0FF","#FFF0E8"];
 
   /* ---- audio ---- */
@@ -409,7 +416,7 @@ var IMGS = __IMGS__;
   function renderStars(){var n=Math.min(stars,10);starsEl.textContent=stars>0?(Array(n+1).join("⭐")+(stars>10?" +"+(stars-10):"")):"";}
 
   /* ---- HOME grid ---- */
-  var themeColors={dieren:"#B7E38C",erf:"#FBE3A0",wild:"#F6D98A",voertuigen:"#A9DCF5",huis:"#F7C9D8",klus:"#E8D5B5",mensen:"#D6CCF2",muziek:"#F9D3B4"};
+  var themeColors={dieren:"#B7E38C",erf:"#FBE3A0",wild:"#F6D98A",voertuigen:"#A9DCF5",huis:"#F7C9D8",klus:"#E8D5B5",mensen:"#D6CCF2",muziek:"#F9D3B4",werf:"#FFD98A"};
   THEME_ORDER.forEach(function(tid){
     var t=THEMES[tid];
     var c=document.createElement("button"); c.className="theme-card"; c.type="button";
@@ -715,7 +722,21 @@ var IMGS = __IMGS__;
     tilesFree.style.gridTemplateColumns=ok?"repeat("+cols+",1fr)":"";
     tilesFree.style.setProperty("--em",Math.floor(best)+"px");
   }
-  addEventListener("resize",function(){if(!themeSec.hidden){fitScene();fitTiles();}});
+  /* startscherm: zelfde idee, zodat alle thema's zonder scrollen in beeld staan */
+  function fitHome(){
+    if(homeSec.hidden)return;
+    var n=themeGrid.children.length,W=themeGrid.clientWidth,gap=16,best=0,cols=0,H=0;
+    var avail=innerHeight-(themeGrid.getBoundingClientRect().top+scrollY)-70;
+    themeGrid.classList.toggle("fitted",innerWidth>=700);
+    if(innerWidth<700){themeGrid.style.gridTemplateColumns="";return;}
+    W=themeGrid.clientWidth;
+    for(var c=2;c<=6;c++){var r=Math.ceil(n/c),h=(avail-gap*(r-1))/r-10,em=Math.min(((W-gap*(c-1))/c-30)/1.3,(h-62)/1.25,130);
+      if(em>best+1){best=em;cols=c;H=h;}}
+    themeGrid.style.gridTemplateColumns="repeat("+cols+",1fr)";
+    themeGrid.style.setProperty("--h",Math.floor(Math.min(H,best*1.25+110))+"px");themeGrid.style.setProperty("--em",Math.floor(best)+"px");
+  }
+  addEventListener("resize",function(){fitHome();if(!themeSec.hidden){fitScene();fitTiles();}});
+  fitHome();
 
   function render(){
     stopSound();themeSec.classList.toggle("v-scene",view==="scene");
@@ -764,7 +785,7 @@ var IMGS = __IMGS__;
   function goHome(){
     mem.gen++;stopSound();
     clearTimeout(qTimer);try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}
-    animStop();themeSec.hidden=true;homeSec.hidden=false;
+    animStop();themeSec.hidden=true;homeSec.hidden=false;fitHome();
   }
   document.getElementById("homeBtn").addEventListener("pointerdown",goHome);
   tabPlay.addEventListener("pointerdown",function(){initAudio();resume();unlockSpeech();mode="free";render();});
@@ -777,8 +798,9 @@ var IMGS = __IMGS__;
 '''
 
 # ---- foto's (realistische beelden) ----
+EXTRA = ["muziek","werf"]     # thema's zonder getekende scene: enkel een foto-tekening
 THEME_KEYS = {}
-for tid in ["dieren","erf","wild","huis","klus","mensen","voertuigen","muziek"]:
+for tid in ["dieren","erf","wild","huis","klus","mensen","voertuigen"] + EXTRA:
     m = re.search(r"\n    %s: \{ title:(.*?)\]\}" % tid, HTML, re.S)
     THEME_KEYS[tid] = re.findall(r'key:"(\w+)"', m.group(1))
 IMGS = {t: photos.theme_photos(t, ks) for t, ks in THEME_KEYS.items()}
@@ -798,7 +820,7 @@ out = (HTML
   .replace("__SCENE_MENSEN__", SCENE_SRC["mensen"])
   .replace("__SCENE_KLUS__", SCENE_SRC["klus"])
   .replace("__SCENE_VOERTUIGEN__", SCENE_SRC["voertuigen"])
-  .replace("__SCENE_MUZIEK_TPL__", '<template id="scene-muziek">%s</template>' % SCENE_SRC["muziek"] if "muziek" in SCENE_SRC else "")
+  .replace("__SCENE_EXTRA__", "\n".join('<template id="scene-%s">%s</template>' % (t, SCENE_SRC[t]) for t in EXTRA if t in SCENE_SRC))
   .replace("__IMGS__", json.dumps(IMGS, separators=(",",":")))
   .replace("__SOUNDS__", SOUNDS_JS))
 open("app.html","w").write(out)
