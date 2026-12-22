@@ -1,0 +1,38 @@
+{
+  "mixer": {
+    "bron": "synthese",
+    "script": "build_sounds_keuken.py"
+  },
+  "blender": {
+    "bron": "synthese",
+    "script": "build_sounds_keuken.py"
+  },
+  "fluitketel": {
+    "bron": "synthese",
+    "script": "build_sounds_keuken.py"
+  },
+  "popcorn": {
+    "bron": "synthese",
+    "script": "build_sounds_keuken.py"
+  },
+  "microgolf": {
+    "bron": "piep: Pixabay 82491 (Pixabay-licentie); brom: synthese",
+    "script": "build_sounds_keuken.py"
+  },
+  "pan": {
+    "bron": "Pixabay 71250 (Pixabay-licentie)",
+    "script": "build_sounds_keuken.py"
+  },
+  "koffie": {
+    "bron": "schenken: ESC-50 (CC BY-NC); malen: synthese",
+    "script": "build_sounds_keuken.py"
+  },
+  "broodrooster": {
+    "bron": "synthese",
+    "script": "build_sounds_keuken.py"
+  },
+  "glas": {
+    "bron": "ESC-50 2-106881-A (CC BY-NC)",
+    "script": "build_sounds_keuken.py"
+  }
+}

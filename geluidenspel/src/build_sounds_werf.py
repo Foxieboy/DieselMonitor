@@ -3,31 +3,8 @@ gesynthetiseerd wat elke machine herkenbaar maakt. Drilboor = echte opname uit s
 cirkelzaag = synthese uit sounds_klus_cirkelzaag.json, hijskraan en slijpmachine = synthese.
 Gebruik: python3 build_sounds_werf.py   (haalt de ESC-50-fragmenten zelf op)
 """
-import base64, io, json, os, subprocess, urllib.request, wave
-import numpy as np
-SR = 22050
-ESC = "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/"
+from geluid import *
 rng = np.random.default_rng(11)
-
-def esc(fn, a, d, speed=1.0):
-    w = wave.open(io.BytesIO(urllib.request.urlopen(ESC + fn).read()))
-    x = np.frombuffer(w.readframes(w.getnframes()), "<i2") / 32768.; sr = w.getframerate()
-    n = int(d * SR); y = np.interp(a * sr + np.arange(n) * sr / SR * speed, np.arange(len(x)), x)
-    return y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .12
-def t_(d): return np.arange(int(d * SR)) / SR
-def band(x, lo, hi):
-    F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
-    return np.fft.irfft(F / (1 + (lo / np.maximum(f, 1)) ** 6) ** .5 / (1 + (f / hi) ** 6) ** .5, len(x))
-def noise(d, lo, hi):
-    y = band(rng.standard_normal(int(d * SR)), lo, hi); return y / np.sqrt(np.mean(y ** 2))
-def tone(f, harm): ph = 2 * np.pi * np.cumsum(f) / SR; return sum(a * np.sin(k * ph) for k, a in harm)
-def bump(t, c, w): return np.exp(-((t - c) / w) ** 2)
-def hits(d, times, amps, lo, hi, dec):
-    """vallende stenen / klappen: korte ruisstootjes"""
-    y = np.zeros(int(d * SR) + SR)
-    for c, a in zip(times, amps):
-        n = int(dec * 5 * SR); i = int(c * SR); y[i:i + n] += a * band(rng.standard_normal(n), lo, hi) * np.exp(-np.arange(n) / SR / dec)
-    y = y[:int(d * SR)]; return y / (np.max(np.abs(y)) + 1e-9)
 
 S = {}
 # graafmachine: motor zwoegt, hydrauliek giert op en neer, en de bak schraapt en lost stenen

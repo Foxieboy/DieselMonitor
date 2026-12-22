@@ -11,6 +11,8 @@ sounds = {
   "mensen": json.load(open("sounds_mensen.json")),
   "muziek": json.load(open("sounds_muziek.json")),
   "werf": json.load(open("sounds_werf.json")),
+  "hulp": json.load(open("sounds_hulp.json")),
+  "keuken": json.load(open("sounds_keuken.json")),
 }
 sounds = loudness.normalize_all(sounds)
 SOUNDS_JS = json.dumps(sounds, separators=(",",":"))
@@ -193,7 +195,7 @@ HTML = r'''<title>Geluidenspel</title>
     <h1>🔊 Geluidenspel</h1>
     <p class="subtitle">Kies een thema</p>
     <div class="theme-grid" id="themeGrid"></div>
-    <p class="credit">Echte opnames · ESC-50 &amp; UrbanSound8K (CC BY-NC) · instrumenten: tonejs-instruments &amp; Berklee (CC BY 3.0) · foto’s: AI-beelden (FLUX.1 via Hugging Face) · tekeningen: illustratie</p>
+    <p class="credit">Echte opnames · ESC-50 &amp; UrbanSound8K (CC BY-NC), Pixabay · instrumenten: tonejs-instruments &amp; Berklee (CC BY 3.0) · foto’s: AI-beelden (FLUX.1 via Hugging Face) · tekeningen: illustratie</p>
   </section>
 
   <!-- THEME -->
@@ -308,6 +310,22 @@ var IMGS = __IMGS__;
         {emoji:"🛞",name:"Wals",key:"wals"},{emoji:"⛏️",name:"Drilboor",key:"drilboor"},
         {emoji:"🪚",name:"Cirkelzaag",key:"cirkelzaag"},{emoji:"⚙️",name:"Slijpmachine",key:"slijpmachine"}
       ]},
+    hulp: { title:"Hulpdiensten", emoji:"🚨", sceneTab:"🚨 De kade", sceneName:"kade",
+      items:[
+        {emoji:"🚓",name:"Politie",key:"politie"},{emoji:"🚑",name:"Ziekenwagen",key:"ziekenwagen"},
+        {emoji:"🚒",name:"Brandweer",key:"brandweer"},{emoji:"🛻",name:"Takelwagen",key:"takelwagen"},
+        {emoji:"🚁",name:"Helikopter",key:"helikopter"},{emoji:"🚤",name:"Reddingsboot",key:"reddingsboot"},
+        {emoji:"🐕‍🦺",name:"Politiehond",key:"politiehond"},{emoji:"📻",name:"Walkietalkie",key:"walkietalkie"},
+        {emoji:"🔔",name:"Rookmelder",key:"rookmelder"}
+      ]},
+    keuken: { title:"Keuken", emoji:"🍳", sceneTab:"🍳 De keuken", sceneName:"keuken",
+      items:[
+        {emoji:"🥣",name:"Mixer",key:"mixer"},{emoji:"🍓",name:"Blender",key:"blender"},
+        {emoji:"🫖",name:"Fluitketel",key:"fluitketel"},{emoji:"🍿",name:"Popcorn",key:"popcorn"},
+        {emoji:"♨️",name:"Microgolf",key:"microgolf"},{emoji:"🍳",name:"Pan",key:"pan"},
+        {emoji:"☕",name:"Koffie",key:"koffie"},{emoji:"🍞",name:"Broodrooster",key:"broodrooster"},
+        {emoji:"🥛",name:"Glas breekt",key:"glas"}
+      ]},
     muziek: { title:"Muziek", emoji:"🎵", sceneTab:"🎪 Podium", sceneName:"podium",
       items:[
         {emoji:"🎹",name:"Piano",key:"piano"},{emoji:"🎸",name:"Gitaar",key:"gitaar"},
@@ -318,7 +336,7 @@ var IMGS = __IMGS__;
         {emoji:"📯",svg:'<svg viewBox="0 0 100 100"><ellipse cx="58" cy="16" rx="26" ry="9" fill="#f2c94c" stroke="#c99a2e" stroke-width="3"/><path d="M40 18 Q36 40 44 56 Q52 74 46 86 Q42 94 54 94 Q70 94 70 76 Q72 50 76 18 Z" fill="#e8b33a" stroke="#c99a2e" stroke-width="3"/><rect x="26" y="50" width="22" height="20" rx="5" fill="none" stroke="#c99a2e" stroke-width="5"/><circle cx="32" cy="46" r="3.5" fill="#c99a2e"/><circle cx="40" cy="46" r="3.5" fill="#c99a2e"/></svg>',name:"Tuba",key:"tuba"},{emoji:"🥁",name:"Trommel",key:"trommel"}
       ]}
   };
-  var THEME_ORDER=["dieren","erf","wild","voertuigen","werf","klus","huis","mensen","muziek"];
+  var THEME_ORDER=["dieren","erf","wild","voertuigen","hulp","werf","klus","huis","keuken","mensen","muziek"];
   var colors=["#FFE5EC","#E5F6FF","#FFF3D6","#E8FBE0","#F3E8FF","#FFEAD6","#E0F7F4","#FDE7F3","#EAF0FF","#FFF0E8"];
 
   /* ---- audio ---- */
@@ -416,7 +434,7 @@ var IMGS = __IMGS__;
   function renderStars(){var n=Math.min(stars,10);starsEl.textContent=stars>0?(Array(n+1).join("⭐")+(stars>10?" +"+(stars-10):"")):"";}
 
   /* ---- HOME grid ---- */
-  var themeColors={dieren:"#B7E38C",erf:"#FBE3A0",wild:"#F6D98A",voertuigen:"#A9DCF5",huis:"#F7C9D8",klus:"#E8D5B5",mensen:"#D6CCF2",muziek:"#F9D3B4",werf:"#FFD98A"};
+  var themeColors={dieren:"#B7E38C",erf:"#FBE3A0",wild:"#F6D98A",voertuigen:"#A9DCF5",huis:"#F7C9D8",klus:"#E8D5B5",mensen:"#D6CCF2",muziek:"#F9D3B4",werf:"#FFD98A",hulp:"#FFB3B3",keuken:"#BFE8D8"};
   THEME_ORDER.forEach(function(tid){
     var t=THEMES[tid];
     var c=document.createElement("button"); c.className="theme-card"; c.type="button";
@@ -798,7 +816,7 @@ var IMGS = __IMGS__;
 '''
 
 # ---- foto's (realistische beelden) ----
-EXTRA = ["muziek","werf"]     # thema's zonder getekende scene: enkel een foto-tekening
+EXTRA = ["muziek","werf","hulp","keuken"]     # thema's zonder getekende scene: enkel een foto-tekening
 THEME_KEYS = {}
 for tid in ["dieren","erf","wild","huis","klus","mensen","voertuigen"] + EXTRA:
     m = re.search(r"\n    %s: \{ title:(.*?)\]\}" % tid, HTML, re.S)

@@ -19,6 +19,8 @@ Live (via GitHub Pages): `…/DieselMonitor/geluidenspel/`
 - 🔧 **Klussen & tuin** (10) — hamer, handzaag, boor, accuboor, klopboor, drilboor, schuurmachine,
   kettingzaag, schaar, grasmaaier
 - 👶 **Mensen** (8) — lachen, niezen, hoesten, klappen, baby, voetstappen, snurken, drinken
+- 🚨 **Hulpdiensten** (9) — politie, ziekenwagen, brandweer, takelwagen, helikopter, reddingsboot, politiehond, walkietalkie, rookmelder
+- 🍳 **Keuken** (9) — mixer, blender, fluitketel, popcorn, microgolf, pan, koffie, broodrooster, glas
 - 🎵 **Muziek** (10) — piano, gitaar, viool, trompet, fluit, saxofoon, xylofoon, harp, tuba, trommel
 - ➕ ruimte voor meer thema's (zie *Nieuw thema toevoegen*)
 
@@ -71,7 +73,7 @@ Foto's worden gegenereerd met beeldmodellen op Hugging Face (FLUX.1-schnell),
 op een effen groen/magenta/blauw scherm, en daarna uitgeknipt met
 `src/cutout.py` (chroma-key). Een thema schakelt pas over op foto's (tegels én
 een foto-tekening met bewegende dieren) als alle items een foto hebben.
-Klaar: **Boerderij**, **Het erf**, **Wilde dieren**, **Voertuigen** (met verkeer in twee richtingen), **In huis**, **Klussen & tuin**, **Mensen** (speelkamer met bank). **Muziek** (podium met tien instrumenten). Alle thema's hebben echte foto's.
+Klaar: **Boerderij**, **Het erf**, **Wilde dieren**, **Voertuigen** (met verkeer in twee richtingen), **In huis**, **Klussen & tuin**, **Mensen** (speelkamer met bank). **Muziek** (podium met tien instrumenten). **Bouwwerf**. Onderweg: **Hulpdiensten** en **Keuken** (voorlopig met icoontjes).
 Prompts: `src/photo_prompts.json`; posities/bewegingen: `src/photos.py`.
 
 ## Geluiden — bron & licentie
@@ -98,6 +100,10 @@ Echte opnames komen uit meerdere vrij gelicentieerde bronnen:
 - **Bouwwerf** — `src/build_sounds_werf.py`: echte dieselmotoren (ESC-50, **CC BY-NC 3.0**) met
   gesynthetiseerde piep, hydrauliek, trommel en trilrol; hijskraan, slijpmachine en cirkelzaag zijn
   volledig **gesynthetiseerd**; de drilboor is een echte opname (UrbanSound8K).
+- **Hulpdiensten** en **Keuken** — `src/build_sounds_hulp.py` en `src/build_sounds_keuken.py` (hulpjes in
+  `src/geluid.py`). Echt: tweetonige politiesirene, hond, motoren, brekend glas en schenken (ESC-50, **CC BY-NC 3.0**),
+  helikopter, bakpan en microgolfpiep (Pixabay-licentie). De rest is **gesynthetiseerd**; per geluid staat de bron in
+  `src/credits_hulp.json` en `src/credits_keuken.json`.
 - **Schuurmachine** (*Klussen & tuin*) — **gesynthetiseerd** (`src/schuur_synth.py`):
   brommende motor (~190 Hz, aan- en uitlopend), trillend schuurplateau en het
   schurende geruis van schuurpapier op hout; er was geen vrije echte opname

@@ -1,0 +1,38 @@
+{
+  "politie": {
+    "bron": "ESC-50 4-90014-A (CC BY-NC), echte tweetonige sirene",
+    "script": "build_sounds_hulp.py"
+  },
+  "ziekenwagen": {
+    "bron": "motor: ESC-50 (CC BY-NC) + synthese",
+    "script": "build_sounds_hulp.py"
+  },
+  "brandweer": {
+    "bron": "motor: ESC-50 (CC BY-NC) + synthese",
+    "script": "build_sounds_hulp.py"
+  },
+  "takelwagen": {
+    "bron": "motor: ESC-50 (CC BY-NC) + synthese (lier, ketting)",
+    "script": "build_sounds_hulp.py"
+  },
+  "helikopter": {
+    "bron": "Pixabay 60738 (freesound_community), Pixabay-licentie",
+    "script": "build_sounds_hulp.py"
+  },
+  "reddingsboot": {
+    "bron": "motor: ESC-50 (CC BY-NC) + synthese (buitenboordmotor, golven)",
+    "script": "build_sounds_hulp.py"
+  },
+  "politiehond": {
+    "bron": "ESC-50 1-59513-A (CC BY-NC)",
+    "script": "build_sounds_hulp.py"
+  },
+  "walkietalkie": {
+    "bron": "synthese",
+    "script": "build_sounds_hulp.py"
+  },
+  "rookmelder": {
+    "bron": "synthese (drie pieptonen op 3,1 kHz, zoals een echte)",
+    "script": "build_sounds_hulp.py"
+  }
+}
