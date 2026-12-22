@@ -18,6 +18,12 @@ def splits(src, theme, names, side=480):
     size = ndimage.sum(al > .4, lab, range(1, n + 1)); ids = [i + 1 for i in np.argsort(size)[::-1][:len(names)]]
     print("onderdelen:", sorted(size.astype(int))[::-1][:len(names) + 3])
     box = {i: ndimage.find_objects((lab == i).astype(int))[0] for i in ids}; mid = lambda i: (box[i][0].start + box[i][0].stop) / 2
+    for j in set(range(1, n + 1)) - set(ids):                         # losse stukjes (scherven) bij het dichtste voorwerp
+        ys, xs = np.where((lab == j) & (al > .3))
+        if len(ys) < 12: continue
+        d = {i: np.hypot(max(b[0].start - ys.mean(), ys.mean() - b[0].stop, 0), max(b[1].start - xs.mean(), xs.mean() - b[1].stop, 0)) for i, b in box.items()}
+        i = min(d, key=d.get)
+        if d[i] < W * .06: lab[lab == j] = i
     rows = []                                                       # rijen herkennen aan de hoogte
     for i in sorted(ids, key=mid):
         if rows and mid(i) - mid(rows[-1][0]) < H * .2: rows[-1].append(i)

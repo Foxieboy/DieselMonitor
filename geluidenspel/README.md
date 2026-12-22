@@ -73,7 +73,7 @@ Foto's worden gegenereerd met beeldmodellen op Hugging Face (FLUX.1-schnell),
 op een effen groen/magenta/blauw scherm, en daarna uitgeknipt met
 `src/cutout.py` (chroma-key). Een thema schakelt pas over op foto's (tegels én
 een foto-tekening met bewegende dieren) als alle items een foto hebben.
-Klaar: **Boerderij**, **Het erf**, **Wilde dieren**, **Voertuigen** (met verkeer in twee richtingen), **In huis**, **Klussen & tuin**, **Mensen** (speelkamer met bank). **Muziek** (podium met tien instrumenten). **Bouwwerf**. Onderweg: **Hulpdiensten** en **Keuken** (voorlopig met icoontjes).
+Klaar: **Boerderij**, **Het erf**, **Wilde dieren**, **Voertuigen** (met verkeer in twee richtingen), **In huis**, **Klussen & tuin**, **Mensen** (speelkamer met bank). **Muziek** (podium met tien instrumenten). **Bouwwerf**. Onderweg: **Hulpdiensten** en **Keuken** (tegels met foto's, tekening volgt).
 Prompts: `src/photo_prompts.json`; posities/bewegingen: `src/photos.py`.
 
 ## Geluiden — bron & licentie
