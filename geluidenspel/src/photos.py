@@ -174,6 +174,21 @@ SCENES = {
         "mixer":        dict(name="Mixer",        x=300, y=682, m=0.30, face=1, air=1, anim=dict(anim="wiggle", p=3.8, a=2)),
         "broodrooster": dict(name="Broodrooster", x=640, y=702, mw=0.32, face=1, anim=dict(anim="hop", a=3, p=4)),
     }},
+    # kade: gevels ~34 eenheden per meter, rijweg ~38, water ~50. De brandweer staat voor de kazerne,
+    # de rest rijdt ervoor langs. Hond en (sterk vergrote) kleine toestellen staan vooraan op de steiger.
+    "hulp": {"persp": (-15, 0.076), "label": "Foto van een kade met hulpdiensten", "decor": (
+        '<g><rect x="432" y="560" width="16" height="176" rx="3" fill="#6d5a48"/><rect x="432" y="560" width="5" height="176" rx="2" fill="#8d7862"/>'
+        '<ellipse cx="440" cy="737" rx="20" ry="4" fill="#1d1a16" opacity="0.4"/></g>'), "items": {
+        "helikopter":   dict(name="Helikopter",   x=330, y=128, h=108, face=1, air=1, anim=dict(anim="patrol", v=18, r=130, p=2, a=6)),
+        "brandweer":    dict(name="Brandweer",    x=765, y=441, mw=8.0, face=1),
+        "politie":      dict(name="Politie",      x=420, y=496, mw=4.7, face=1, anim=dict(anim="drive", v=30, lane="kade")),
+        "ziekenwagen":  dict(name="Ziekenwagen",  x=650, y=496, mw=6.0, face=1, anim=dict(anim="drive", v=30, lane="kade")),
+        "takelwagen":   dict(name="Takelwagen",   x=165, y=496, mw=8.0, face=1, anim=dict(anim="drive", v=30, lane="kade")),
+        "reddingsboot": dict(name="Reddingsboot", x=790, y=692, mw=6.5, sy=660, dip=.15, face=1, air=1, anim=dict(anim="swim", v=10, r=45, p=4)),
+        "politiehond":  dict(name="Politiehond",  x=125, y=738, h=140, face=1, anim=dict(anim="breathe", p=1.6)),
+        "walkietalkie": dict(name="Walkietalkie", x=310, y=738, h=130, face=1),
+        "rookmelder":   dict(name="Rookmelder",   x=440, y=652, h=84, face=1, air=1),
+    }},
     "erf": {"persp": (357, 0.77), "label": "Foto van het erf met dieren", "items": {
         "kraai":   dict(name="Kraai",   x=250, y=190, h=125, face=1,  air=1, anim=dict(anim="fly", v=30, a=14, p=7)),
         "bij":     dict(name="Bij",     x=540, y=470, h=40,  face=1,  air=1, z=9999, anim=dict(anim="hover", r=45, p=7)),
@@ -233,6 +248,10 @@ def photo_scene(theme, spec, imgs):
         face = it.get("face", 1)
         # het groepje staat met (0,0) op de voeten; zweven (vliegen) = geen schaduw
         shadow = "" if it.get("air") else '<ellipse cx="0" cy="-2" rx="%.0f" ry="%.0f" fill="#1d2a12" opacity="0.28"/>' % (w * 0.42, max(4, h * 0.05))
+        if "dip" in it:   # vaart: onderste stuk (fractie) zit onder water, met wat schuim op de waterlijn
+            shadow = ('<ellipse cx="0" cy="%.0f" rx="%.0f" ry="9" fill="#0b2230" opacity="0.45"/>'
+                      '<ellipse cx="0" cy="%.0f" rx="%.0f" ry="4" fill="#e6f2f5" opacity="0.55"/>') % (
+                -h * it["dip"] + 5, w * .47, -h * it["dip"], w * .44)
         pad = max(14, 0.12 * h)
         padx = max(pad, (110 - w) / 2); pady = max(pad, (110 - h) / 2)   # kleine dieren: ruim tikvlak
         # tikzone: ruime rechthoek, of (hit) rechthoeken in fracties van de foto die de vorm volgen
@@ -243,9 +262,10 @@ def photo_scene(theme, spec, imgs):
             '<g transform="translate(%.0f,%.0f) scale(1)" data-face="%d"%s>%s'
             '<g class="animal-node" data-key="%s" role="button" aria-label="%s" tabindex="0">'
             '%s'
-            '<image%s data-img="%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g></g>' % (
+            '<image%s%s data-img="%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g></g>' % (
                 it["x"], it["y"], face, attrs.replace(' data-face="%s"' % face, ""), shadow,
                 key, it["name"], hits, ' pointer-events="none"' if "hit" in it else "",
+                ' style="clip-path:inset(0 0 %.0f%% 0)"' % (it["dip"] * 100) if "dip" in it else "",
                 key, -w / 2, -h, w, h))
     if spec.get("front"):
         out.append(spec["front"])   # voorgrond (bv. voorkant van een bank) over de items
