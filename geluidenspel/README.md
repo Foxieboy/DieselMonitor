@@ -24,6 +24,15 @@ Live (via GitHub Pages): `…/DieselMonitor/geluidenspel/`
 - 🎵 **Muziek** (10) — piano, gitaar, viool, trompet, fluit, saxofoon, xylofoon, harp, tuba, trommel
 - ➕ ruimte voor meer thema's (zie *Nieuw thema toevoegen*)
 
+## Uiterlijk
+
+- **Kerst** (t/m 2 januari 2027, volgens de datum van het toestel): besneeuwd avondlandschap, lichtslinger,
+  sneeuw en kaarten met een sneeuwrand.
+- **Fris** (daarna, vanzelf): witte startpagina met grote kleurvlakken en echte foto's; elk thema vult het
+  scherm met zijn eigen kleur.
+- Voorproefje: `index.html#fris` of `index.html#kerst`. Code: `src/look.css`, `src/look.js` (einddatum in
+  `KERST_TOT`) en `src/look.py` (landschap).
+
 ## Speelvormen (per thema)
 
 Twee schakelaars combineren tot vier varianten:

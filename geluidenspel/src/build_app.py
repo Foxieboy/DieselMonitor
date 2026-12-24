@@ -1,5 +1,5 @@
 import json, os, re
-import photos, loudness
+import photos, loudness, look
 
 sounds = {
   "dieren": json.load(open("sounds_dieren.json")),
@@ -185,15 +185,19 @@ HTML = r'''<title>Geluidenspel</title>
     .pop,.shake,.a-bounce,.a-shake,.replay.playing,.flap,.rotor,.mcard.done .f>*{animation:none}
     .mcard .in{transition:none} .mcard.deal{animation:none}.flash{animation-duration:.9s}
   }
+__LOOK_CSS__
 </style>
 
+<div id="kerst" aria-hidden="true">__KERST_SVG__</div>
+<canvas id="sneeuw" aria-hidden="true"></canvas>
+<div id="slinger" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <main class="wrap">
   <!-- HOME -->
   <section id="home">
-    <h1>🔊 Geluidenspel</h1>
-    <p class="subtitle">Kies een thema</p>
+    <h1 id="homeTitle">🔊 Geluidenspel</h1>
+    <p class="subtitle" id="homeSub">Kies een thema</p>
     <div class="theme-grid" id="themeGrid"></div>
     <p class="credit">Echte opnames · ESC-50 &amp; UrbanSound8K (CC BY-NC), Pixabay · instrumenten: tonejs-instruments &amp; Berklee (CC BY 3.0) · foto’s: AI-beelden (FLUX.1 via Hugging Face, Nano Banana) · tekeningen: illustratie</p>
   </section>
@@ -337,7 +341,6 @@ var IMGS = __IMGS__;
       ]}
   };
   var THEME_ORDER=["dieren","erf","wild","voertuigen","hulp","werf","klus","huis","keuken","mensen","muziek"];
-  var colors=["#FFE5EC","#E5F6FF","#FFF3D6","#E8FBE0","#F3E8FF","#FFEAD6","#E0F7F4","#FDE7F3","#EAF0FF","#FFF0E8"];
 
   /* ---- audio ---- */
   var actx=null, master=null, buffers={};
@@ -392,12 +395,12 @@ var IMGS = __IMGS__;
   function unlockSpeech(){if(spUnlocked||!("speechSynthesis" in window))return;try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;u.lang="nl-NL";window.speechSynthesis.speak(u);spUnlocked=true;}catch(e){}}
   function speak(t){if(!("speechSynthesis" in window))return;try{var s=window.speechSynthesis;s.resume();if(s.speaking||s.pending)s.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="nl-NL";if(nlVoice)u.voice=nlVoice;u.rate=0.95;u.pitch=1.1;talking=true;u.onend=function(){talking=false;};s.speak(u);}catch(e){}}
 
+__LOOK_JS__
   /* ---- confetti ---- */
   var canvas=document.getElementById("fx"),ctx=canvas.getContext("2d"),parts=[];
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function resize(){var d=Math.min(window.devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);}
   addEventListener("resize",resize);resize();
-  var cc=["#FF6B9D","#FFD23F","#7BC950","#4FC3F7","#B980F0","#FF8A5C"];
   function burst(x,y,n){if(reduce)n=Math.min(n,8);for(var i=0;i<n;i++){var a=Math.random()*6.283,sp=3+Math.random()*7;
     parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,g:0.22+Math.random()*0.12,size:6+Math.random()*8,
       rot:Math.random()*6.28,vr:(Math.random()-.5)*0.4,life:1,color:cc[(Math.random()*cc.length)|0]});}}
@@ -434,15 +437,17 @@ var IMGS = __IMGS__;
   function renderStars(){var n=Math.min(stars,10);starsEl.textContent=stars>0?(Array(n+1).join("⭐")+(stars>10?" +"+(stars-10):"")):"";}
 
   /* ---- HOME grid ---- */
-  var themeColors={dieren:"#B7E38C",erf:"#FBE3A0",wild:"#F6D98A",voertuigen:"#A9DCF5",huis:"#F7C9D8",klus:"#E8D5B5",mensen:"#D6CCF2",muziek:"#F9D3B4",werf:"#FFD98A",hulp:"#FFB3B3",keuken:"#BFE8D8"};
   THEME_ORDER.forEach(function(tid){
     var t=THEMES[tid];
     var c=document.createElement("button"); c.className="theme-card"; c.type="button";
-    c.style.background=themeColors[tid]||"#eee";
-    c.innerHTML='<span class="tEmoji">'+t.emoji+'</span><span class="tName">'+t.title+'</span>';
+    c.dataset.t=tid;
+    c.innerHTML='<span class="tEmoji"><img src="'+IMGS[tid][themePhoto[tid]]+'" alt="">'+(extraPhotos[tid]||[]).map(function(k){return '<img class="extra" src="'+IMGS[tid][k]+'" alt="">';}).join("")+'</span><span class="tName">'+t.title+'</span>';
     c.addEventListener("pointerdown",function(){ openTheme(tid); });
     themeGrid.appendChild(c);
   });
+  setLook();
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){setLook();fitHome();}});
+  addEventListener("hashchange",function(){setLook();fitHome();});
 
   /* ---- free tiles (per theme) ---- */
   function tileArt(a){var im=IMGS[theme]&&IMGS[theme][a.key];return im?'<img src="'+im+'" alt="">':(a.svg||a.emoji);}
@@ -450,7 +455,7 @@ var IMGS = __IMGS__;
     tilesFree.innerHTML="";
     items.forEach(function(a,i){
       var btn=document.createElement("button");
-      btn.className="animal";btn.type="button";btn.style.background=colors[i%colors.length];btn.setAttribute("aria-label",a.name);
+      btn.className="animal";btn.type="button";btn.setAttribute("aria-label",a.name);
       btn.innerHTML='<span class="emoji" aria-hidden="true">'+tileArt(a)+'</span><span class="name">'+a.name+'</span>';
       btn.addEventListener("pointerdown",function(){
         initAudio();resume();unlockSpeech();if(slap())return;
@@ -577,7 +582,7 @@ var IMGS = __IMGS__;
     shuffle(opts);tilesQuiz.innerHTML="";
     opts.forEach(function(a){
       var btn=document.createElement("button");btn.className="animal";btn.type="button";
-      btn.style.background=colors[idxOf[a.key]%colors.length];btn.setAttribute("aria-label",a.name);
+      btn.setAttribute("aria-label",a.name);
       btn.innerHTML='<span class="emoji" aria-hidden="true">'+tileArt(a)+'</span><span class="name">'+a.name+'</span>';
       btn.addEventListener("pointerdown",function(){chooseTile(a,btn);});
       tilesQuiz.appendChild(btn);
@@ -743,15 +748,20 @@ var IMGS = __IMGS__;
   /* startscherm: zelfde idee, zodat alle thema's zonder scrollen in beeld staan */
   function fitHome(){
     if(homeSec.hidden)return;
-    var n=themeGrid.children.length,W=themeGrid.clientWidth,gap=16,best=0,cols=0,H=0;
-    var avail=innerHeight-(themeGrid.getBoundingClientRect().top+scrollY)-70;
+    var n=themeGrid.children.length,gap=16,best=0,cols=2,H=0;
+    var avail=innerHeight-(themeGrid.getBoundingClientRect().top+scrollY)-homeSec.querySelector(".credit").offsetHeight-68;
     themeGrid.classList.toggle("fitted",innerWidth>=700);
-    if(innerWidth<700){themeGrid.style.gridTemplateColumns="";return;}
-    W=themeGrid.clientWidth;
-    for(var c=2;c<=6;c++){var r=Math.ceil(n/c),h=(avail-gap*(r-1))/r-10,em=Math.min(((W-gap*(c-1))/c-30)/1.3,(h-62)/1.25,130);
-      if(em>best+1){best=em;cols=c;H=h;}}
-    themeGrid.style.gridTemplateColumns="repeat("+cols+",1fr)";
-    themeGrid.style.setProperty("--h",Math.floor(Math.min(H,best*1.25+110))+"px");themeGrid.style.setProperty("--em",Math.floor(best)+"px");
+    if(innerWidth<700)themeGrid.style.gridTemplateColumns="";
+    else{
+      var W=themeGrid.clientWidth;
+      for(var c=2;c<=6;c++){var r=Math.ceil(n/c),h=(avail-gap*(r-1))/r,em=Math.min((W-gap*(c-1))/c-30,h-62);
+        if(c*r-n>n-(r-1)*c)continue;                      /* gaten moeten op te vullen zijn met brede kaarten */
+        if(em>best+1){best=em;cols=c;H=h;}}
+      themeGrid.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))";
+      themeGrid.style.setProperty("--h",Math.floor(Math.min(H,best*1.25+110))+"px");
+    }
+    var gat=Math.ceil(n/cols)*cols-n;                     /* geen lege plek: de laatste kaart(en) dubbel breed */
+    [].forEach.call(themeGrid.children,function(k,i){k.classList.toggle("breed",i>=n-gat);});
   }
   addEventListener("resize",function(){fitHome();if(!themeSec.hidden){fitScene();fitTiles();}});
   fitHome();
@@ -787,6 +797,7 @@ var IMGS = __IMGS__;
     initAudio();resume();unlockSpeech();
     theme=tid;var t=THEMES[tid];items=t.items;byKey={};idxOf={};
     items.forEach(function(a,i){byKey[a.key]=a;idxOf[a.key]=i;});
+    root.style.setProperty("--th",themeColors[tid]);
     themeTitle.textContent=t.emoji+" "+t.title;
     var sc=document.getElementById("scene-"+tid);
     hasScene=!!sc;
@@ -803,7 +814,7 @@ var IMGS = __IMGS__;
   function goHome(){
     mem.gen++;stopSound();
     clearTimeout(qTimer);try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}
-    animStop();themeSec.hidden=true;homeSec.hidden=false;fitHome();
+    animStop();themeSec.hidden=true;homeSec.hidden=false;root.style.removeProperty("--th");setLook();fitHome();
   }
   document.getElementById("homeBtn").addEventListener("pointerdown",goHome);
   tabPlay.addEventListener("pointerdown",function(){initAudio();resume();unlockSpeech();mode="free";render();});
@@ -839,6 +850,8 @@ out = (HTML
   .replace("__SCENE_KLUS__", SCENE_SRC["klus"])
   .replace("__SCENE_VOERTUIGEN__", SCENE_SRC["voertuigen"])
   .replace("__SCENE_EXTRA__", "\n".join('<template id="scene-%s">%s</template>' % (t, SCENE_SRC[t]) for t in EXTRA if t in SCENE_SRC))
+  .replace("__LOOK_CSS__", open("look.css", encoding="utf-8").read()).replace("__LOOK_JS__", open("look.js", encoding="utf-8").read())
+  .replace("__KERST_SVG__", look.kerst_svg())
   .replace("__IMGS__", json.dumps(IMGS, separators=(",",":")))
   .replace("__SOUNDS__", SOUNDS_JS))
 open("app.html","w").write(out)

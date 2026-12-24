@@ -1,0 +1,62 @@
+
+  /* ==== LOOK: "fris" (tijdloos, standaard) en "kerst" (t/m 2 januari, zie look.js) ====
+     --th = de kleur van het gekozen thema; in "fris" vult die het hele scherm. */
+  :root{--ink:#1E2B38;--th:#fff;--on:#1E2B38;--knop:#1E2B38;--good:#2FA84F;--rand:rgba(30,43,56,.14);}
+  body{background:var(--th);transition:background-color .25s ease;}
+  h1,.subtitle{color:var(--on);text-shadow:none;opacity:1;}
+  .credit{color:var(--on);opacity:.6;}
+  .homebtn,.tab{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--rand);}
+  .tab.active{background:var(--knop);color:#fff;box-shadow:none;}
+  .animal{background:#fff;border-radius:24px;box-shadow:0 5px 0 var(--rand);}
+  .animal:active{box-shadow:0 1px 0 var(--rand);}
+  .animal:focus-visible{box-shadow:0 0 0 4px var(--knop);}
+  .emoji,.theme-card .tEmoji{filter:none;}
+  .replay{background:#fff;box-shadow:0 7px 0 var(--knop);}
+  .replay:active{box-shadow:0 2px 0 var(--knop);}
+  #sceneWrap svg{box-shadow:0 0 0 6px #fff;}
+  .mcard .b{background:radial-gradient(circle,rgba(255,255,255,.22) 0 3px,transparent 3.6px) 0 0/22px 22px var(--knop);
+    border-color:#fff;box-shadow:0 5px 0 var(--rand);}
+  .mcard .f{box-shadow:0 5px 0 var(--rand);}
+  .flash{color:#fff !important;text-shadow:none;background:var(--knop);border-radius:999px;padding:.05em .55em;}
+
+  /* startpagina: grote kleurvlakken met een echte foto */
+  .theme-card{box-shadow:none;border-radius:28px;color:#1E2B38;overflow:hidden;position:relative;height:42vw;min-width:0;
+    padding:14px 10px 12px;}
+  .theme-card:active{transform:scale(.96);box-shadow:none;}
+  .theme-card .tEmoji{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+  .theme-card .tEmoji img{width:88%;height:100%;object-fit:contain;display:block;}
+  .theme-card .tName{line-height:1.15;}
+  .theme-card.breed{grid-column:span 2;}
+  .fitted .theme-card{padding:16px 10px 14px;}
+  .fitted .theme-card .tEmoji{font-size:1rem;}
+
+  .theme-card .extra{display:none !important;}
+  .theme-card.breed .extra{display:block !important;}
+  .theme-card.breed .tEmoji{gap:4%;}
+  .theme-card.breed .tEmoji img{width:28%;}
+  .mcard .b span{background:#fff;border-radius:50%;width:1.7em;height:1.7em;display:flex;align-items:center;justify-content:center;filter:none;}
+
+  /* ---- kerst ---- */
+  #kerst,#slinger,#sneeuw{display:none;}
+  .kerst #kerst{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;}
+  .kerst #kerst svg{width:100%;height:100%;display:block;}
+  .kerst #sneeuw{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+  .kerst #slinger{display:flex;position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:34px;z-index:1;
+    overflow:hidden;pointer-events:none;}
+  .kerst #slinger svg{flex:none;width:120px;height:34px;display:block;}
+  .kerst #slinger .l{animation:lamp 2.6s ease-in-out infinite alternate;}
+  .kerst #slinger .l:nth-of-type(even){animation-delay:-1.3s;}
+  @keyframes lamp{from{opacity:.45}to{opacity:1}}
+  .kerst{--on:#fff;--knop:#C4212F;--rand:rgba(6,24,40,.35);}
+  .kerst body{background:#12344D;}
+  .kerst .wrap{padding-top:calc(env(safe-area-inset-top,0px) + 32px);}
+  .kerst .tab.active{box-shadow:0 0 0 2px #fff;}
+  .kerst .credit{opacity:1;color:#1E3A4F;background:rgba(255,255,255,.8);border-radius:12px;padding:3px 12px;width:fit-content;}
+  .kerst .theme-card{border-radius:30px 30px 24px 24px;box-shadow:0 6px 0 var(--rand);padding-top:30px;}
+  .kerst .theme-card::before,.kerst .grid .animal::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M0 0H120V9C113 9 111 19 102 19S91 12 83 12 72 21 62 21 50 10 42 10 32 16 24 16 12 9 0 9Z' fill='%23C9DDEA'/%3E%3Cpath d='M0 0H120V6C113 6 111 16 102 16S91 9 83 9 72 18 62 18 50 7 42 7 32 13 24 13 12 6 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/120px 22px repeat-x;}
+  .kerst .grid .animal{position:relative;overflow:hidden;background:#FFF4DF;}
+  .kerst .choices .animal{background:#FFF4DF;}
+  .kerst .theme-card.licht{color:#fff;}
+  .kerst .mcard .b{background:repeating-linear-gradient(45deg,#C4212F 0 14px,#fff 14px 24px);border-color:#fff;}
+  @media (prefers-reduced-motion:reduce){.kerst #slinger .l{animation:none;} body{transition:none;}}
